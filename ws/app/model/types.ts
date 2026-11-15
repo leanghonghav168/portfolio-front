@@ -123,3 +123,51 @@ export interface SiteMetaConfig {
   twitterHandle: string
 }
 
+export interface CustomMetaTag {
+  name?: string
+  property?: string
+  content: string
+  httpEquiv?: string
+}
+
+export interface SeoContent {
+  id: number
+  page: string
+  title: string
+  description?: string
+  keywords?: string
+  author?: string
+  robots: string
+  canonicalUrl?: string
+  ogTitle?: string
+  ogDescription?: string
+  ogImage?: string
+  ogType: string
+  twitterCard: string
+  twitterTitle?: string
+  twitterDescription?: string
+  twitterImage?: string
+  themeColor?: string
+  structuredData?: Record<string, any>
+  metaTags: CustomMetaTag[]
+  isActive: boolean
+  createdAt?: string
+  updatedAt?: string
+}
+
+export type CreateSeoPayload = Omit<SeoContent, 'id' | 'createdAt' | 'updatedAt'>
+export type UpdateSeoPayload = Partial<CreateSeoPayload>
+
+export interface AuthUser {
+  id: number
+  email: string
+  name: string
+  role: string
+  lastLoginAt?: string
+}
+
+export interface LoginResponse {
+  accessToken: string
+  user: AuthUser
+}
+

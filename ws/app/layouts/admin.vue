@@ -17,10 +17,21 @@
       <!-- Sidebar Brand Header -->
       <div class="sidebar-header d-flex align-items-center justify-content-between p-4 border-bottom">
         <NuxtLink to="/admin" class="d-flex align-items-center gap-2 text-decoration-none">
-          <span class="brand-avatar">T</span>
-          <div>
-            <h4 class="brand-title mb-0">Textio <span class="txt-orange">CMS</span></h4>
-            <span class="brand-badge">Portfolio Admin</span>
+          <div class="d-flex flex-column gap-1">
+            <div class="d-flex align-items-center gap-2">
+              <img
+                src="/images/logo.png"
+                alt="Leang Honghav"
+                class="admin-logo-img admin-logo-light"
+              />
+              <img
+                src="/images/logo-white.png"
+                alt="Leang Honghav"
+                class="admin-logo-img admin-logo-dark"
+              />
+              <span class="badge bg-warning-subtle text-warning border border-warning-subtle rounded-pill px-2 py-0.5 fs-8 fw-bold">CMS</span>
+            </div>
+            <span class="brand-badge">Portfolio Command Center</span>
           </div>
         </NuxtLink>
 
@@ -76,15 +87,37 @@
       </nav>
 
       <!-- Sidebar Footer User / External Link -->
-      <div class="sidebar-footer p-3 border-top mt-auto">
+      <div class="sidebar-footer p-3 border-top mt-auto d-flex flex-column gap-2">
+        <!-- Current Logged In Admin Badge -->
+        <div class="user-profile-badge d-flex align-items-center gap-2.5 p-2 rounded-3">
+          <div class="user-avatar-circle flex-shrink-0">
+            {{ user?.name ? user.name.charAt(0).toUpperCase() : 'A' }}
+          </div>
+          <div class="min-w-0 flex-grow-1">
+            <div class="user-name-text fw-bold fs-8 text-truncate">{{ user?.name || 'Administrator' }}</div>
+            <div class="user-email-text text-muted fs-8 text-truncate">{{ user?.email || 'admin@portfolio.com' }}</div>
+          </div>
+        </div>
+
         <NuxtLink
           to="/"
           target="_blank"
-          class="btn-view-site d-flex align-items-center justify-content-center gap-2 w-100 py-2.5 px-3 rounded-3 text-decoration-none fw-bold"
+          class="btn-view-site d-flex align-items-center justify-content-center gap-2 w-100 py-2 px-3 rounded-3 text-decoration-none fw-bold"
         >
           <span>View Live Portfolio</span>
           <i class="bi bi-arrow-up-right"></i>
         </NuxtLink>
+
+        <!-- Logout Button -->
+        <button
+          type="button"
+          class="btn-logout d-flex align-items-center justify-content-center gap-2 w-100 py-2 px-3 rounded-3 border-0 fw-semibold"
+          title="Sign out of Admin"
+          @click="handleLogout"
+        >
+          <i class="bi bi-box-arrow-right"></i>
+          <span>Sign Out</span>
+        </button>
       </div>
     </aside>
 
@@ -111,6 +144,12 @@
 
         <!-- Right: Actions & Theme Switcher -->
         <div class="d-flex align-items-center gap-3">
+          <!-- Logged in user pill in topbar -->
+          <div class="user-topbar-pill d-none d-md-flex align-items-center gap-2 px-2.5 py-1 rounded-pill">
+            <span class="user-avatar-circle-sm">{{ user?.name ? user.name.charAt(0).toUpperCase() : 'A' }}</span>
+            <span class="fs-8 fw-bold">{{ user?.name || 'Admin' }}</span>
+          </div>
+
           <!-- Availability Badge Status Preview -->
           <NuxtLink
             to="/admin/profile"
@@ -129,6 +168,16 @@
           >
             <i :class="isDark ? 'bi bi-sun-fill' : 'bi bi-moon-stars-fill'"></i>
           </button>
+
+          <!-- Quick Sign Out in Topbar -->
+          <button
+            type="button"
+            class="btn-theme-toggle btn-logout-icon d-flex align-items-center justify-content-center rounded-circle border-0"
+            title="Sign Out"
+            @click="handleLogout"
+          >
+            <i class="bi bi-box-arrow-right"></i>
+          </button>
         </div>
       </header>
 
@@ -144,10 +193,12 @@
 import { ref, computed, onMounted } from 'vue'
 import { useRoute } from 'vue-router'
 import { usePortfolioApi } from '~/composables/usePortfolioApi'
+import { useAuth } from '~/composables/useAuth'
 
 const route = useRoute()
 const colorMode = useColorMode()
 const { checkBackendHealth } = usePortfolioApi()
+const { user, logout, fetchUser } = useAuth()
 
 const isMobileMenuOpen = ref(false)
 const isConnected = ref(false)
@@ -177,9 +228,16 @@ const verifyConnection = async () => {
   }
 }
 
-onMounted(() => {
+onMounted(async () => {
   verifyConnection()
+  await fetchUser()
 })
+
+const handleLogout = async () => {
+  if (confirm('Are you sure you want to sign out of the Admin dashboard?')) {
+    await logout()
+  }
+}
 
 const navLinks = [
   { label: 'Overview', path: '/admin', icon: 'bi bi-grid-1x2-fill' },
@@ -188,6 +246,7 @@ const navLinks = [
   { label: 'Skills & Tech', path: '/admin/skills', icon: 'bi bi-cpu-fill' },
   { label: 'Services', path: '/admin/services', icon: 'bi bi-layers-fill' },
   { label: 'Experience & Edu', path: '/admin/experience', icon: 'bi bi-mortarboard-fill' },
+  { label: 'SEO & Metadata', path: '/admin/seo', icon: 'bi bi-globe-americas' },
   { label: 'Messages Inbox', path: '/admin/messages', icon: 'bi bi-envelope-fill' },
 ]
 
@@ -250,6 +309,30 @@ const currentSectionTitle = computed(() => {
 }
 
 /* Brand Header */
+.admin-logo-img {
+  height: 22px;
+  width: auto;
+  max-width: 175px;
+  object-fit: contain;
+  display: block;
+}
+
+.admin-logo-dark {
+  display: none !important;
+}
+
+.admin-logo-light {
+  display: block !important;
+}
+
+:global(.dark) .admin-logo-dark {
+  display: block !important;
+}
+
+:global(.dark) .admin-logo-light {
+  display: none !important;
+}
+
 .brand-avatar {
   width: 38px;
   height: 38px;
@@ -377,6 +460,89 @@ const currentSectionTitle = computed(() => {
 :global(.dark) .btn-view-site {
   background-color: #24242e;
   color: #ffffff;
+}
+
+/* User Profile Badge in Sidebar */
+.user-profile-badge {
+  background-color: #f3f4f6;
+  border: 1px solid #e5e7eb;
+}
+
+:global(.dark) .user-profile-badge {
+  background-color: #1a1a22;
+  border-color: #262630;
+}
+
+.user-avatar-circle {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background-color: #e76f2b;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 0.85rem;
+}
+
+.user-name-text {
+  color: #111827;
+  line-height: 1.2;
+}
+
+:global(.dark) .user-name-text {
+  color: #f9fafb;
+}
+
+.user-email-text {
+  font-size: 0.72rem;
+  line-height: 1.2;
+}
+
+/* Logout Button */
+.btn-logout {
+  background-color: rgba(239, 68, 68, 0.1);
+  color: #ef4444;
+  font-size: 0.85rem;
+  transition: all 0.2s ease;
+  cursor: pointer;
+}
+
+.btn-logout:hover {
+  background-color: #ef4444;
+  color: #ffffff;
+}
+
+/* User topbar pill */
+.user-topbar-pill {
+  background-color: #ffffff;
+  border: 1px solid #e5e7eb;
+  color: #111827;
+}
+
+:global(.dark) .user-topbar-pill {
+  background-color: #1a1a22;
+  border-color: #262630;
+  color: #f9fafb;
+}
+
+.user-avatar-circle-sm {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background-color: #e76f2b;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.btn-logout-icon:hover {
+  color: #ef4444 !important;
+  background-color: rgba(239, 68, 68, 0.12) !important;
 }
 
 /* Topbar */

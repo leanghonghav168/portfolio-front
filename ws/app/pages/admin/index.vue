@@ -27,6 +27,10 @@
             <i class="bi bi-pencil-square"></i>
             <span>Edit Profile</span>
           </NuxtLink>
+          <NuxtLink to="/admin/seo" class="btn-secondary-admin text-decoration-none">
+            <i class="bi bi-globe-americas"></i>
+            <span>SEO Manager</span>
+          </NuxtLink>
         </div>
       </div>
       <!-- Background Graphic Glow -->

@@ -20,8 +20,14 @@ async function bootstrap() {
 
   const port = process.env.PORT ?? 3001;
   await app.listen(port);
-  logger.log(`🚀 Portfolio Core Backend running at: http://localhost:${port}/api`);
-  logger.log(`📌 Portfolio Data Endpoint: http://localhost:${port}/api/portfolio`);
+  logger.log(
+    `🚀 Portfolio Core Backend running at: http://localhost:${port}/api`,
+  );
+  logger.log(
+    `📌 Portfolio Data Endpoint: http://localhost:${port}/api/portfolio`,
+  );
+  logger.log(`📌 SEO Content Endpoint: http://localhost:${port}/api/seo`);
+  logger.log(`📌 Auth Endpoint: http://localhost:${port}/api/auth/login`);
 }
 
 await bootstrap();

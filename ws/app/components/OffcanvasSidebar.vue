@@ -14,11 +14,15 @@
         <i class="bi bi-x-lg text-white"></i>
       </div>
       <div class="sub-contact-wrapper d-grid">
-        <NuxtLink to="/" class="logo side-logo" @click="$emit('close')">
-          <h4>T<span class="txt-orange">e</span>xtio</h4>
+        <NuxtLink to="/" class="logo side-logo d-inline-flex align-items-center mb-2" @click="$emit('close')">
+          <img
+            src="/images/logo-white.png"
+            alt="Leang Honghav"
+            class="side-logo-img"
+          />
         </NuxtLink>
         <p>
-          Discover Textio, a versatile personal portfolio template. Ideal for showcasing your work, sleek design, multiple layouts, and modern UI/UX services.
+          Discover the personal portfolio of Leang Honghav, Lead Product Designer & Full-Stack UI Developer. Showcasing design systems, web applications, and modern UI/UX solutions.
         </p>
         <div class="sub-contact-left d-grid">
           <div class="sub-contac-item">
@@ -80,4 +84,19 @@ defineProps<{
 
 defineEmits(['close'])
 </script>
+
+<style scoped>
+.side-logo-img {
+  height: 28px;
+  width: auto;
+  max-width: 220px;
+  object-fit: contain;
+  display: block;
+  transition: transform 0.2s ease;
+}
+
+.side-logo-img:hover {
+  transform: scale(1.02);
+}
+</style>
 

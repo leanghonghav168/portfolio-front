@@ -3,9 +3,18 @@
     <div class="container">
       <div class="header-wrapper">
         <!-- Logo -->
-        <div class="main-logo">
-          <NuxtLink to="/" class="logo">
-            <h4>T<span class="txt-orange">e</span>xtio</h4>
+        <div class="main-logo2">
+          <NuxtLink to="/" class="logo d-inline-flex align-items-center" aria-label="Leang Honghav Home">
+            <img
+              src="/images/logo.png"
+              alt="Leang Honghav"
+              class="brand-logo-img logo-light"
+            />
+            <img
+              src="/images/logo-white.png"
+              alt="Leang Honghav"
+              class="brand-logo-img logo-dark"
+            />
           </NuxtLink>
         </div>
 
@@ -40,14 +49,14 @@
         <!-- Right Side Menu Components -->
         <div class="menu-components d-flex align-items-center">
           <!-- Dark / Light Mode Toggle Button -->
-          <button
+          <!-- <button
             type="button"
             class="theme-toggle-btn d-flex align-items-center justify-content-center"
             :title="isDark ? 'Switch to Light Mode' : 'Switch to Dark Mode'"
             @click="toggleTheme"
           >
             <i :class="isDark ? 'bi bi-sun-fill' : 'bi bi-moon-stars-fill'"></i>
-          </button>
+          </button> -->
 
           <!-- Let's Talk CTA -->
           <a href="#contact" class="d-none d-xl-flex lets-talk align-items-center">
@@ -66,9 +75,9 @@
           </div>
 
           <!-- Off-canvas Sidebar Trigger -->
-          <div class="remove-click" @click="$emit('open-sidebar')">
+          <!-- <div class="remove-click" @click="$emit('open-sidebar')">
             <div class="hamburger-menu"></div>
-          </div>
+          </div> -->
         </div>
       </div>
     </div>
@@ -137,6 +146,50 @@ onUnmounted(() => {
 </script>
 
 <style scoped>
+.brand-logo-img {
+  height: 26px;
+  width: auto;
+  max-width: 220px;
+  object-fit: contain;
+  display: block;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+.main-logo2 {
+  display: block;
+    height: 103px;
+    width: 212px;
+    padding: 30px 0;
+    margin-left: 5vw;
+  
+}
+
+.brand-logo-img:hover {
+  transform: scale(1.02);
+}
+
+.logo-dark {
+  display: none !important;
+}
+
+.logo-light {
+  display: block !important;
+}
+
+:global(.dark) .logo-dark {
+  display: block !important;
+}
+
+:global(.dark) .logo-light {
+  display: none !important;
+}
+
+@media (max-width: 768px) {
+  .brand-logo-img {
+    height: 22px;
+    max-width: 170px;
+  }
+}
+
 .theme-toggle-btn {
   width: 44px;
   height: 44px;

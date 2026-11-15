@@ -15,7 +15,8 @@ import type {
   Education,
   ContactInfo,
   NavItem,
-  SiteMetaConfig
+  SiteMetaConfig,
+  SeoContent
 } from './types'
 
 /**
@@ -393,4 +394,127 @@ export const contactInfoData: ContactInfo = {
     }
   ]
 }
+
+/**
+ * Default SEO Content & Metadata per Page
+ */
+export const seoContentsData: SeoContent[] = [
+  {
+    id: 1,
+    page: 'home',
+    title: 'Leang Honghav | Lead Product Designer & Full-Stack UI Developer',
+    description:
+      'Portfolio of Leang Honghav, a Lead Product Designer & Full-Stack UI Developer with 15+ years of experience designing high-impact digital experiences, design systems, and modern web applications in Germany and worldwide.',
+    keywords:
+      'Leang Honghav, Product Designer, UI/UX Designer, Frontend Developer, Design Systems, Nuxt 3, Vue 3, Figma, Full-Stack UI, Web Developer Germany, Interactive Prototypes, Enterprise SaaS',
+    author: 'Leang Honghav',
+    robots: 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1',
+    canonicalUrl: 'https://portfolio.leanghonghav.site',
+    ogTitle: 'Leang Honghav | Lead Product Designer & Full-Stack UI Developer',
+    ogDescription:
+      'Crafting high-impact digital experiences, scalable design systems, and modern web applications.',
+    ogImage: '/images/hero/profile.webp',
+    ogType: 'website',
+    twitterCard: 'summary_large_image',
+    twitterTitle: 'Leang Honghav | Lead Product Designer & Full-Stack UI Developer',
+    twitterDescription:
+      'Crafting high-impact digital experiences, scalable design systems, and modern web applications.',
+    twitterImage: '/images/hero/profile.webp',
+    themeColor: '#0c0c0e',
+    structuredData: {
+      '@context': 'https://schema.org',
+      '@type': 'Person',
+      name: 'Leang Honghav',
+      jobTitle: 'Lead Product Designer & Full-Stack UI Developer',
+      url: 'https://portfolio.leanghonghav.site',
+      sameAs: [
+        'https://github.com/leanghonghav168',
+        'https://linkedin.com',
+        'https://dribbble.com',
+        'https://behance.net'
+      ]
+    },
+    metaTags: [{ name: 'format-detection', content: 'telephone=no' }],
+    isActive: true
+  },
+  {
+    id: 2,
+    page: 'about',
+    title: 'About Me | Leang Honghav - Lead Product Designer',
+    description:
+      'Discover the design philosophy, journey, and full-stack technical background of Leang Honghav with 15+ years in product design.',
+    keywords: 'About Leang Honghav, Product Designer Germany, Design Leadership, Biography',
+    author: 'Leang Honghav',
+    robots: 'index, follow',
+    canonicalUrl: 'https://portfolio.leanghonghav.site/#about',
+    ogTitle: 'About Me | Leang Honghav',
+    ogDescription: '15+ years crafting world-class digital products and design systems.',
+    ogImage: '/images/hero/profile.webp',
+    ogType: 'profile',
+    twitterCard: 'summary_large_image',
+    twitterTitle: 'About Me | Leang Honghav',
+    twitterDescription: '15+ years crafting world-class digital products and design systems.',
+    twitterImage: '/images/hero/profile.webp',
+    metaTags: [],
+    isActive: true
+  },
+  {
+    id: 3,
+    page: 'projects',
+    title: 'Featured Projects & Case Studies | Leang Honghav',
+    description:
+      'Deep dive into selected product design case studies, enterprise web applications, and interactive design systems.',
+    keywords: 'Case Studies, UX Case Study, Product Design Portfolio, SaaS Web Design',
+    author: 'Leang Honghav',
+    robots: 'index, follow',
+    canonicalUrl: 'https://portfolio.leanghonghav.site/#portfolio',
+    ogTitle: 'Featured Projects & Case Studies | Leang Honghav',
+    ogDescription: 'Selected digital product design and frontend engineering projects.',
+    ogImage: '/images/projects/project-1.webp',
+    ogType: 'website',
+    twitterCard: 'summary_large_image',
+    twitterTitle: 'Featured Projects & Case Studies | Leang Honghav',
+    twitterDescription: 'Selected digital product design and frontend engineering projects.',
+    twitterImage: '/images/projects/project-1.webp',
+    metaTags: [],
+    isActive: true
+  },
+  {
+    id: 4,
+    page: 'services',
+    title: 'Capabilities & Services | Leang Honghav',
+    description:
+      'Product design, design systems, front-end architecture, UX research, and design advisory services.',
+    keywords: 'Product Design Services, Design System Consulting, Frontend Architecture',
+    author: 'Leang Honghav',
+    robots: 'index, follow',
+    canonicalUrl: 'https://portfolio.leanghonghav.site/#services',
+    ogTitle: 'Capabilities & Services | Leang Honghav',
+    ogDescription: 'High quality design and engineering services for ambitious digital products.',
+    ogImage: '/images/hero/profile.webp',
+    ogType: 'website',
+    twitterCard: 'summary_large_image',
+    metaTags: [],
+    isActive: true
+  },
+  {
+    id: 5,
+    page: 'contact',
+    title: 'Get In Touch & Hire | Leang Honghav',
+    description:
+      'Available for contract roles, design system consulting, and full-stack product development collaborations.',
+    keywords: 'Hire Leang Honghav, Contact Product Designer, Freelance UI/UX Developer',
+    author: 'Leang Honghav',
+    robots: 'index, follow',
+    canonicalUrl: 'https://portfolio.leanghonghav.site/#contact',
+    ogTitle: 'Get In Touch & Hire | Leang Honghav',
+    ogDescription: 'Let’s collaborate on your next digital flagship experience.',
+    ogImage: '/images/hero/profile.webp',
+    ogType: 'website',
+    twitterCard: 'summary_large_image',
+    metaTags: [],
+    isActive: true
+  }
+]
+
 

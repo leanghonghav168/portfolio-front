@@ -31,40 +31,54 @@ import {
   projectsData
 } from '~/model'
 
-const { fetchPortfolioBundle } = usePortfolioApi()
+const { fetchPortfolioBundle, fetchSeoByPage } = usePortfolioApi()
 const { data: portfolioData } = await fetchPortfolioBundle()
+const homeSeo = await fetchSeoByPage('home')
 
 const { siteUrl, title, description, keywords, author, ogImage, twitterHandle } = siteMetaConfig
+const resolvedTitle = homeSeo?.title || title
+const resolvedDescription = homeSeo?.description || description
+const resolvedKeywords = homeSeo?.keywords || keywords
+const resolvedAuthor = homeSeo?.author || author
+const resolvedRobots = homeSeo?.robots || 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'
+const resolvedOgTitle = homeSeo?.ogTitle || resolvedTitle
+const resolvedOgDescription = homeSeo?.ogDescription || resolvedDescription
+const resolvedOgImage = homeSeo?.ogImage || ogImage
+const resolvedTwitterCard = (homeSeo?.twitterCard as any) || 'summary_large_image'
+const resolvedTwitterTitle = homeSeo?.twitterTitle || resolvedOgTitle
+const resolvedTwitterDescription = homeSeo?.twitterDescription || resolvedOgDescription
+const resolvedTwitterImage = homeSeo?.twitterImage || resolvedOgImage
+const resolvedCanonical = homeSeo?.canonicalUrl || siteUrl
 
 useSeoMeta({
-  title,
-  description,
-  keywords,
-  author,
-  creator: author,
-  publisher: author,
-  robots: 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1',
+  title: resolvedTitle,
+  description: resolvedDescription,
+  keywords: resolvedKeywords,
+  author: resolvedAuthor,
+  creator: resolvedAuthor,
+  publisher: resolvedAuthor,
+  robots: resolvedRobots,
   
   // Open Graph
-  ogTitle: title,
-  ogDescription: description,
-  ogType: 'profile',
+  ogTitle: resolvedOgTitle,
+  ogDescription: resolvedOgDescription,
+  ogType: (homeSeo?.ogType as any) || 'profile',
   ogUrl: siteUrl,
-  ogImage,
-  ogImageSecureUrl: ogImage,
+  ogImage: resolvedOgImage,
+  ogImageSecureUrl: resolvedOgImage,
   ogImageType: 'image/png',
   ogImageWidth: 1200,
   ogImageHeight: 630,
-  ogImageAlt: `${title} Portfolio`,
-  ogSiteName: `${author} Portfolio`,
+  ogImageAlt: `${resolvedTitle} Portfolio`,
+  ogSiteName: `${resolvedAuthor} Portfolio`,
   ogLocale: 'en_US',
 
   // Twitter / X
-  twitterCard: 'summary_large_image',
-  twitterTitle: title,
-  twitterDescription: description,
-  twitterImage: ogImage,
-  twitterImageAlt: title,
+  twitterCard: resolvedTwitterCard,
+  twitterTitle: resolvedTwitterTitle,
+  twitterDescription: resolvedTwitterDescription,
+  twitterImage: resolvedTwitterImage,
+  twitterImageAlt: resolvedTitle,
   twitterCreator: twitterHandle,
   twitterSite: twitterHandle
 })
@@ -107,9 +121,9 @@ const structuredData = {
       '@type': 'WebSite',
       '@id': `${siteUrl}/#website`,
       url: siteUrl,
-      name: `${author} Portfolio`,
+      name: `${resolvedAuthor} Portfolio`,
       description:
-        `Official personal portfolio of ${author}, showcasing product design projects, client work, web applications, and UI/UX services.`,
+        `Official personal portfolio of ${resolvedAuthor}, showcasing product design projects, client work, web applications, and UI/UX services.`,
       publisher: {
         '@id': `${siteUrl}/#person`
       },
@@ -119,7 +133,7 @@ const structuredData = {
       '@type': 'ProfilePage',
       '@id': `${siteUrl}/#profilepage`,
       url: siteUrl,
-      name: title,
+      name: resolvedTitle,
       isPartOf: {
         '@id': `${siteUrl}/#website`
       },
@@ -128,13 +142,13 @@ const structuredData = {
       },
       primaryImageOfPage: {
         '@type': 'ImageObject',
-        url: ogImage
+        url: resolvedOgImage
       }
     },
     {
       '@type': 'ItemList',
       name: 'Featured Projects & Case Studies',
-      description: `Selected digital products, finance applications, and dashboards designed and engineered by ${author}.`,
+      description: `Selected digital products, finance applications, and dashboards designed and engineered by ${resolvedAuthor}.`,
       itemListElement: projectsData.map((project, idx) => ({
         '@type': 'ListItem',
         position: idx + 1,
@@ -152,14 +166,14 @@ const structuredData = {
 
 useHead({
   link: [
-    { rel: 'canonical', href: siteUrl },
+    { rel: 'canonical', href: resolvedCanonical },
     { rel: 'alternate', hreflang: 'en', href: siteUrl },
     { rel: 'alternate', hreflang: 'x-default', href: siteUrl }
   ],
   script: [
     {
       type: 'application/ld+json',
-      innerHTML: JSON.stringify(structuredData)
+      innerHTML: JSON.stringify(homeSeo?.structuredData || structuredData)
     }
   ]
 })

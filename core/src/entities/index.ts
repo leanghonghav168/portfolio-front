@@ -7,4 +7,5 @@ export * from './work-experience.entity.js';
 export * from './education.entity.js';
 export * from './contact-info.entity.js';
 export * from './contact-message.entity.js';
-
+export * from './seo.entity.js';
+export * from './user.entity.js';

@@ -7,6 +7,7 @@ import {
   workExperiencesData,
   educationsData,
   contactInfoData,
+  seoContentsData,
 } from '~/model'
 import type {
   HeroProfile,
@@ -17,6 +18,9 @@ import type {
   WorkExperience,
   Education,
   ContactInfo,
+  SeoContent,
+  CreateSeoPayload,
+  UpdateSeoPayload,
 } from '~/model'
 
 export interface PortfolioBundle {
@@ -52,6 +56,8 @@ export interface ContactMessagePayload {
 export function usePortfolioApi() {
   const config = useRuntimeConfig()
   const apiBase = config.public.apiBase || 'http://localhost:3001/api'
+  const authToken = useCookie<string | null>('auth_token')
+  const getAuthHeaders = () => (authToken.value ? { Authorization: `Bearer ${authToken.value}` } : {})
 
   /**
    * Health check to know if PostgreSQL NestJS backend is online.
@@ -292,6 +298,129 @@ export function usePortfolioApi() {
     })
   }
 
+  // ========================
+  // SEO CONTENT CRUD
+  // ========================
+  /**
+   * Fetch all SEO records from backend API or return static fallback
+   */
+  const fetchSeoList = async (options?: { activeOnly?: boolean; search?: string }): Promise<SeoContent[]> => {
+    try {
+      const queryParams = new URLSearchParams()
+      if (options?.activeOnly) queryParams.set('activeOnly', 'true')
+      if (options?.search) queryParams.set('search', options.search)
+      const qs = queryParams.toString() ? `?${queryParams.toString()}` : ''
+
+      const res = await $fetch<SeoContent[]>(`${apiBase}/seo${qs}`, { timeout: 3500 })
+      return Array.isArray(res) ? res : []
+    } catch (err) {
+      console.warn('Backend offline, returning static SEO entries:', err)
+      let list = [...seoContentsData]
+      if (options?.activeOnly) {
+        list = list.filter((s) => s.isActive)
+      }
+      if (options?.search) {
+        const term = options.search.toLowerCase()
+        list = list.filter((s) => s.page.toLowerCase().includes(term) || s.title.toLowerCase().includes(term))
+      }
+      return list
+    }
+  }
+
+  /**
+   * Fetch a dictionary of active SEO records keyed by page slug
+   */
+  const fetchSeoBundle = async (): Promise<Record<string, SeoContent>> => {
+    try {
+      const res = await $fetch<Record<string, SeoContent>>(`${apiBase}/seo/bundle`, { timeout: 3500 })
+      if (res && typeof res === 'object') return res
+    } catch (err) {
+      console.warn('Backend offline, building fallback SEO bundle:', err)
+    }
+
+    const bundle: Record<string, SeoContent> = {}
+    for (const item of seoContentsData) {
+      if (item.isActive) {
+        bundle[item.page] = item
+      }
+    }
+    return bundle
+  }
+
+  /**
+   * Fetch single SEO record by page slug with optional fallback
+   */
+  const fetchSeoByPage = async (page: string, fallback = true): Promise<SeoContent | null> => {
+    try {
+      const res = await $fetch<SeoContent>(`${apiBase}/seo/page/${encodeURIComponent(page)}?fallback=${fallback}`, {
+        timeout: 3500,
+      })
+      if (res && res.page) return res
+    } catch (err) {
+      console.warn(`Backend offline or page "${page}" not found, falling back to static dataset:`, err)
+    }
+
+    const normalized = page.trim().toLowerCase()
+    const exact = seoContentsData.find((s) => s.page.toLowerCase() === normalized)
+    if (exact) return exact
+
+    if (fallback) {
+      const fallbackItem = seoContentsData.find((s) => s.page === 'home' || s.page === 'default')
+      return fallbackItem || null
+    }
+
+    return null
+  }
+
+  /**
+   * Fetch single SEO record by numeric ID
+   */
+  const fetchSeoById = async (id: number): Promise<SeoContent | null> => {
+    try {
+      const res = await $fetch<SeoContent>(`${apiBase}/seo/${id}`, { timeout: 3500 })
+      if (res && res.id) return res
+    } catch (err) {
+      console.warn(`Backend offline or SEO #${id} not found:`, err)
+    }
+    return seoContentsData.find((s) => s.id === id) || null
+  }
+
+  /**
+   * Save (create or update) SEO record
+   */
+  const saveSeo = async (seo: Partial<SeoContent>): Promise<SeoContent> => {
+    if (seo.id) {
+      return $fetch<SeoContent>(`${apiBase}/seo/${seo.id}`, {
+        method: 'PUT',
+        body: seo,
+      })
+    } else {
+      return $fetch<SeoContent>(`${apiBase}/seo`, {
+        method: 'POST',
+        body: seo,
+      })
+    }
+  }
+
+  /**
+   * Upsert SEO record by page slug
+   */
+  const upsertSeoByPage = async (page: string, payload: UpdateSeoPayload): Promise<SeoContent> => {
+    return $fetch<SeoContent>(`${apiBase}/seo/page/${encodeURIComponent(page)}`, {
+      method: 'PUT',
+      body: payload,
+    })
+  }
+
+  /**
+   * Delete SEO record by ID
+   */
+  const deleteSeo = async (id: number): Promise<{ success: boolean; message?: string }> => {
+    return $fetch<{ success: boolean; message?: string }>(`${apiBase}/seo/${id}`, {
+      method: 'DELETE',
+    })
+  }
+
   return {
     apiBase,
     checkBackendHealth,
@@ -312,5 +441,12 @@ export function usePortfolioApi() {
     deleteWorkExperience,
     saveEducation,
     deleteEducation,
+    fetchSeoList,
+    fetchSeoBundle,
+    fetchSeoByPage,
+    fetchSeoById,
+    saveSeo,
+    upsertSeoByPage,
+    deleteSeo,
   }
 }

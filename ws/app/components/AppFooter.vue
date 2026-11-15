@@ -1,13 +1,22 @@
 <template>
   <footer>
     <div class="container">
-      <div class="footer-content d-flex justify-content-between align-items-center">
-        <h4 class="d-none d-md-block mb-0">
-          T<span class="txt-orange">e</span>xtio
-        </h4>
+      <div class="footer-content d-flex justify-content-between align-items-center flex-wrap gap-3">
+        <NuxtLink to="/" class="footer-brand d-none d-md-inline-flex align-items-center" aria-label="Leang Honghav Home">
+          <img
+            src="/images/logo.png"
+            alt="Leang Honghav"
+            class="footer-logo-img footer-logo-light"
+          />
+          <img
+            src="/images/logo-white.png"
+            alt="Leang Honghav"
+            class="footer-logo-img footer-logo-dark"
+          />
+        </NuxtLink>
         <p class="copy-right mx-auto mx-md-0 mb-0">
           © 2026
-          <a href="#" class="text-decoration-none">Textio </a>
+          <NuxtLink to="/" class="text-decoration-none">Leang Honghav</NuxtLink>
           - All rights reserved.
         </p>
       </div>
@@ -23,10 +32,28 @@ footer {
   transition: all 0.3s ease;
 }
 
-.footer-content h4 {
-  font-family: var(--ff-syne), sans-serif;
-  font-weight: 700;
-  color: #0f0e0e;
+.footer-logo-img {
+  height: 22px;
+  width: auto;
+  max-width: 180px;
+  object-fit: contain;
+  display: block;
+}
+
+.footer-logo-dark {
+  display: none !important;
+}
+
+.footer-logo-light {
+  display: block !important;
+}
+
+:global(.dark) .footer-logo-dark {
+  display: block !important;
+}
+
+:global(.dark) .footer-logo-light {
+  display: none !important;
 }
 
 .copy-right {

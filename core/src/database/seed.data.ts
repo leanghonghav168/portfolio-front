@@ -50,31 +50,76 @@ export const initialAboutMe = {
 };
 
 export const initialSkills = [
-  { name: 'HTML', percent: '95%', img: '/images/skills/html.png', category: 'Frontend', displayOrder: 1 },
-  { name: 'BOOTSTRAP', percent: '75%', img: '/images/skills/bootstrap.png', category: 'Styling', displayOrder: 2 },
-  { name: 'WORDPRESS', percent: '85%', img: '/images/skills/wordpress.png', category: 'CMS', displayOrder: 3 },
-  { name: 'ADOBE XD', percent: '90%', img: '/images/skills/xd.png', category: 'Design', displayOrder: 4 },
-  { name: 'FIGMA', percent: '80%', img: '/images/skills/figma.png', category: 'Design Systems', displayOrder: 5 },
-  { name: 'PHOTOSHOP', percent: '75%', img: '/images/skills/photoshop.png', category: 'Creative', displayOrder: 6 },
-  { name: 'CANVA', percent: '90%', img: '/images/skills/canva.png', category: 'Branding', displayOrder: 7 },
+  {
+    name: 'HTML',
+    percent: '95%',
+    img: '/images/skills/html.png',
+    category: 'Frontend',
+    displayOrder: 1,
+  },
+  {
+    name: 'BOOTSTRAP',
+    percent: '75%',
+    img: '/images/skills/bootstrap.png',
+    category: 'Styling',
+    displayOrder: 2,
+  },
+  {
+    name: 'WORDPRESS',
+    percent: '85%',
+    img: '/images/skills/wordpress.png',
+    category: 'CMS',
+    displayOrder: 3,
+  },
+  {
+    name: 'ADOBE XD',
+    percent: '90%',
+    img: '/images/skills/xd.png',
+    category: 'Design',
+    displayOrder: 4,
+  },
+  {
+    name: 'FIGMA',
+    percent: '80%',
+    img: '/images/skills/figma.png',
+    category: 'Design Systems',
+    displayOrder: 5,
+  },
+  {
+    name: 'PHOTOSHOP',
+    percent: '75%',
+    img: '/images/skills/photoshop.png',
+    category: 'Creative',
+    displayOrder: 6,
+  },
+  {
+    name: 'CANVA',
+    percent: '90%',
+    img: '/images/skills/canva.png',
+    category: 'Branding',
+    displayOrder: 7,
+  },
 ];
 
 export const initialServices = [
   {
     title: 'Brand Identity Design',
-    description: 'Liam gives you the blocks & kits you need to create a true website within minutes.',
+    description:
+      'Liam gives you the blocks & kits you need to create a true website within minutes.',
     iconType: 'yinyang',
     displayOrder: 1,
   },
   {
     title: 'Website Design',
-    description: 'Liam gives you the blocks & kits you need to create a true website within minutes.',
+    description:
+      'Liam gives you the blocks & kits you need to create a true website within minutes.',
     iconType: 'layout',
     displayOrder: 2,
   },
   {
     title: 'Application Design',
-    description: 'Liam gives you the blocks & kits you need to create a true website within minutes.',
+    description:
+      'Liam gives you the blocks & kits you need to create a true website within minutes.',
     iconType: 'layers',
     displayOrder: 3,
   },
@@ -83,7 +128,8 @@ export const initialServices = [
 export const initialProjects = [
   {
     title: 'Basinik Finance App',
-    subtitle: 'Next-Generation Wealth Management & Real-Time Portfolio Intelligence',
+    subtitle:
+      'Next-Generation Wealth Management & Real-Time Portfolio Intelligence',
     client: 'Basinik Capital Group',
     timeline: '3 Months (2024)',
     role: 'Lead UI/UX & Frontend Architecture',
@@ -106,7 +152,8 @@ export const initialProjects = [
   },
   {
     title: 'Oxilex Dashboard Design',
-    subtitle: 'Comprehensive Event Operations, Seat Reservation & Analytics Dashboard',
+    subtitle:
+      'Comprehensive Event Operations, Seat Reservation & Analytics Dashboard',
     client: 'Oxilex Global Ltd.',
     timeline: '4 Months (2023)',
     role: 'Full-Stack Developer & UI Architect',
@@ -129,7 +176,8 @@ export const initialProjects = [
   },
   {
     title: 'Loan Management System',
-    subtitle: 'Enterprise Loan Origination & Automated Credit Risk Assessment Portal',
+    subtitle:
+      'Enterprise Loan Origination & Automated Credit Risk Assessment Portal',
     client: 'Apex Financial Services',
     timeline: '5 Months (2023)',
     role: 'Lead Frontend Engineer',
@@ -152,7 +200,8 @@ export const initialProjects = [
   },
   {
     title: 'Papa Food E-Commerce',
-    subtitle: 'Multi-Vendor Food Ordering Ecosystem & Live Kitchen Delivery Tracker',
+    subtitle:
+      'Multi-Vendor Food Ordering Ecosystem & Live Kitchen Delivery Tracker',
     client: 'Papa Food Group',
     timeline: '2.5 Months (2022)',
     role: 'UI/UX Designer & Vue Developer',
@@ -190,7 +239,14 @@ export const initialWorkExperiences = [
       'Led cross-functional collaboration with frontend engineers to ship responsive web apps used by 1.2M+ users.',
       'Reduced design-to-development handoff cycle by 40% through unified tokens and documentation.',
     ],
-    skills: ['Figma', 'Design Systems', 'Nuxt 3', 'Vue 3', 'Tailwind CSS', 'TypeScript'],
+    skills: [
+      'Figma',
+      'Design Systems',
+      'Nuxt 3',
+      'Vue 3',
+      'Tailwind CSS',
+      'TypeScript',
+    ],
     displayOrder: 1,
   },
   {
@@ -207,7 +263,14 @@ export const initialWorkExperiences = [
       'Optimized Lighthouse Core Web Vitals to consistent 95+ scores across all major devices.',
       'Created micro-interactions and smooth page transitions with CSS animations.',
     ],
-    skills: ['Vue.js', 'TypeScript', 'Pinia', 'REST APIs', 'PostgreSQL', 'SCSS'],
+    skills: [
+      'Vue.js',
+      'TypeScript',
+      'Pinia',
+      'REST APIs',
+      'PostgreSQL',
+      'SCSS',
+    ],
     displayOrder: 2,
   },
   {
@@ -223,7 +286,13 @@ export const initialWorkExperiences = [
       'Delivered 30+ client projects from wireframing to production deployment on time and within budget.',
       'Transformed complex business workflows into intuitive, clean user journeys.',
     ],
-    skills: ['Adobe XD', 'HTML5/CSS3', 'Bootstrap 5', 'WordPress', 'JavaScript'],
+    skills: [
+      'Adobe XD',
+      'HTML5/CSS3',
+      'Bootstrap 5',
+      'WordPress',
+      'JavaScript',
+    ],
     displayOrder: 3,
   },
   {
@@ -252,7 +321,13 @@ export const initialEducations = [
     degree: 'B.Sc. in Interactive Media & Computer Science',
     description:
       'Comprehensive study in human-computer interaction (HCI), frontend architecture, visual design theory, data structures, and software engineering.',
-    skills: ['HCI', 'Software Engineering', 'UI Architecture', 'User Research', 'Web Technologies'],
+    skills: [
+      'HCI',
+      'Software Engineering',
+      'UI Architecture',
+      'User Research',
+      'Web Technologies',
+    ],
     displayOrder: 1,
   },
   {
@@ -262,7 +337,12 @@ export const initialEducations = [
     degree: 'Google Professional UX Design Specialization',
     description:
       'In-depth specialization focusing on foundations of user experience (UX) design, wireframing, high-fidelity prototyping, and inclusive accessibility (WCAG).',
-    skills: ['Design Thinking', 'Usability Testing', 'Figma Prototyping', 'Accessibility (WCAG)'],
+    skills: [
+      'Design Thinking',
+      'Usability Testing',
+      'Figma Prototyping',
+      'Accessibility (WCAG)',
+    ],
     displayOrder: 2,
   },
   {
@@ -272,7 +352,12 @@ export const initialEducations = [
     degree: 'Advanced Vue 3 & Nuxt Master Certification',
     description:
       'Advanced masterclass covering Nuxt 3 composition API, SSR performance optimization, custom nitro modules, and modern component systems.',
-    skills: ['Vue 3 Composition API', 'Nuxt 3 SSR', 'State Architecture', 'Performance Optimization'],
+    skills: [
+      'Vue 3 Composition API',
+      'Nuxt 3 SSR',
+      'State Architecture',
+      'Performance Optimization',
+    ],
     displayOrder: 3,
   },
 ];
@@ -283,7 +368,8 @@ export const initialContactInfo = {
   email: 'hello@henry.com',
   phoneNumbers: '+1 234 567 890 | +1 234 567 890',
   officeAddress: '2715 Ash Dr. San Joe, South Dakota 6548',
-  formattedAddress: '2715 Ash Dr. San Joe, South<br class="d-none d-sm-inline" /> Dakota 6548',
+  formattedAddress:
+    '2715 Ash Dr. San Joe, South<br class="d-none d-sm-inline" /> Dakota 6548',
   socialLinks: [
     {
       name: 'Behance',
@@ -312,3 +398,112 @@ export const initialContactInfo = {
   ],
 };
 
+export const initialSeoContents = [
+  {
+    page: 'home',
+    title: 'Leang Honghav | Lead Product Designer & Full-Stack UI Developer',
+    description:
+      'Portfolio of Leang Honghav, a Lead Product Designer & Full-Stack UI Developer with 15+ years of experience designing world-class web applications, design systems, and digital products.',
+    keywords:
+      'Leang Honghav, Product Designer, UI/UX Designer, Frontend Developer, Nuxt 3, Vue 3, Figma, Design Systems, Web Developer Germany, Full-Stack UI, Portfolio',
+    author: 'Leang Honghav',
+    robots:
+      'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1',
+    canonicalUrl: 'https://portfolio.leanghonghav.site',
+    ogTitle: 'Leang Honghav | Lead Product Designer & Full-Stack UI Developer',
+    ogDescription:
+      'Crafting high-impact digital experiences, scalable design systems, and modern web applications.',
+    ogImage: '/images/hero/profile.webp',
+    ogType: 'website',
+    twitterCard: 'summary_large_image',
+    twitterTitle:
+      'Leang Honghav | Lead Product Designer & Full-Stack UI Developer',
+    twitterDescription:
+      'Crafting high-impact digital experiences, scalable design systems, and modern web applications.',
+    twitterImage: '/images/hero/profile.webp',
+    themeColor: '#0c0c0e',
+    structuredData: {
+      '@context': 'https://schema.org',
+      '@type': 'Person',
+      name: 'Leang Honghav',
+      jobTitle: 'Lead Product Designer & Full-Stack UI Developer',
+      url: 'https://portfolio.leanghonghav.site',
+      sameAs: [
+        'https://github.com/leanghonghav168',
+        'https://linkedin.com',
+        'https://dribbble.com',
+        'https://behance.net',
+      ],
+    },
+    metaTags: [{ name: 'format-detection', content: 'telephone=no' }],
+    isActive: true,
+  },
+  {
+    page: 'about',
+    title: 'About Me | Leang Honghav',
+    description:
+      'Learn more about Leang Honghav - career journey, design philosophy, and full-stack technical background.',
+    keywords: 'About Leang Honghav, Experience, Bio, Skills, Design Philosophy',
+    author: 'Leang Honghav',
+    robots: 'index, follow',
+    canonicalUrl: 'https://portfolio.leanghonghav.site/#about',
+    ogTitle: 'About Me | Leang Honghav',
+    ogDescription:
+      '15+ years crafting world-class digital products and design systems.',
+    ogImage: '/images/hero/profile.webp',
+    ogType: 'profile',
+    twitterCard: 'summary_large_image',
+    isActive: true,
+  },
+  {
+    page: 'projects',
+    title: 'Featured Projects & Case Studies | Leang Honghav',
+    description:
+      'Explore selected product design, web applications, and UI/UX case studies designed and built by Leang Honghav.',
+    keywords: 'Portfolio, Case Studies, Web Design, SaaS UI, Mobile App Design',
+    author: 'Leang Honghav',
+    robots: 'index, follow',
+    canonicalUrl: 'https://portfolio.leanghonghav.site/#portfolio',
+    ogTitle: 'Featured Projects & Case Studies | Leang Honghav',
+    ogDescription:
+      'Showcasing selected digital product designs and front-end architectures.',
+    ogImage: '/images/projects/project-1.webp',
+    ogType: 'website',
+    twitterCard: 'summary_large_image',
+    isActive: true,
+  },
+  {
+    page: 'services',
+    title: 'Services & Capabilities | Leang Honghav',
+    description:
+      'Product design, design systems, front-end development, UX research, and digital branding services.',
+    keywords:
+      'Design Services, Frontend Development, UI/UX Consulting, Design Systems',
+    author: 'Leang Honghav',
+    robots: 'index, follow',
+    canonicalUrl: 'https://portfolio.leanghonghav.site/#services',
+    ogTitle: 'Services & Capabilities | Leang Honghav',
+    ogDescription:
+      'High quality design and engineering services for modern companies.',
+    ogImage: '/images/hero/profile.webp',
+    ogType: 'website',
+    twitterCard: 'summary_large_image',
+    isActive: true,
+  },
+  {
+    page: 'contact',
+    title: 'Get In Touch | Leang Honghav',
+    description:
+      'Have a project or collaboration in mind? Reach out to discuss new opportunities and digital ideas.',
+    keywords: 'Contact, Hire Designer, Freelance Developer, Get In Touch',
+    author: 'Leang Honghav',
+    robots: 'index, follow',
+    canonicalUrl: 'https://portfolio.leanghonghav.site/#contact',
+    ogTitle: 'Get In Touch | Leang Honghav',
+    ogDescription: 'Let us build something exceptional together.',
+    ogImage: '/images/hero/profile.webp',
+    ogType: 'website',
+    twitterCard: 'summary_large_image',
+    isActive: true,
+  },
+];

@@ -11,6 +11,8 @@ import {
   EducationEntity,
   ContactInfoEntity,
   ContactMessageEntity,
+  SeoEntity,
+  UserEntity,
 } from '../entities/index.js';
 import { SeedService } from './seed.service.js';
 
@@ -24,6 +26,8 @@ export const allEntities = [
   EducationEntity,
   ContactInfoEntity,
   ContactMessageEntity,
+  SeoEntity,
+  UserEntity,
 ];
 
 @Module({
@@ -33,7 +37,7 @@ export const allEntities = [
       inject: [ConfigService],
       useFactory: (config: ConfigService) => {
         const databaseUrl = config.get<string>('DATABASE_URL');
-        const isProduction = config.get<string>('NODE_ENV') === 'production';
+        const _isProduction = config.get<string>('NODE_ENV') === 'production';
         const syncEnabled = config.get<string>('DB_SYNC', 'true') === 'true';
 
         if (databaseUrl) {
@@ -42,9 +46,10 @@ export const allEntities = [
             url: databaseUrl,
             entities: allEntities,
             synchronize: syncEnabled,
-            ssl: config.get<string>('DB_SSL') === 'true'
-              ? { rejectUnauthorized: false }
-              : false,
+            ssl:
+              config.get<string>('DB_SSL') === 'true'
+                ? { rejectUnauthorized: false }
+                : false,
           };
         }
 
@@ -57,9 +62,10 @@ export const allEntities = [
           database: config.get<string>('DB_NAME', 'portfolio_db'),
           entities: allEntities,
           synchronize: syncEnabled,
-          ssl: config.get<string>('DB_SSL') === 'true'
-            ? { rejectUnauthorized: false }
-            : false,
+          ssl:
+            config.get<string>('DB_SSL') === 'true'
+              ? { rejectUnauthorized: false }
+              : false,
         };
       },
     }),
@@ -69,4 +75,3 @@ export const allEntities = [
   exports: [TypeOrmModule, SeedService],
 })
 export class DatabaseModule {}
-
