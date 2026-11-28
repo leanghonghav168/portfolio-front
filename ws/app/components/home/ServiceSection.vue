@@ -1,27 +1,26 @@
 <template>
-  <section id="services" class="service-section min-vh-100 d-flex align-items-center position-relative overflow-hidden">
-    <div class="container position-relative z-1 w-100">
+  <section id="services" class="bg-black text-white min-h-screen flex items-center justify-center relative overflow-hidden py-[60px] md:py-[80px] transition-colors duration-300">
+    <div class="mx-auto w-full px-3 sm:max-w-[540px] md:max-w-[720px] lg:max-w-[960px] xl:max-w-[1140px] min-[1400px]:max-w-[1320px] relative z-1">
       <!-- Section Header -->
-      <div class="section-header text-center mb-5">
-        <h2 class="service-headline">
-          My <span class="highlight-accent">Special Service</span> For your Website Development
+      <div class="text-center mb-12">
+        <h2 class="font-[var(--ff-syne)] text-[clamp(2rem,3.8vw,3rem)] font-bold leading-[1.25] text-white! tracking-[-0.02em] max-w-[820px] mx-auto">
+          My <span class="text-[#f3c442]">Special Service</span> For your Website Development
         </h2>
       </div>
 
       <!-- Service Cards Grid -->
-      <div class="row g-4 justify-content-center">
+      <div class="grid grid-cols-1 md:grid-cols-2 min-[992px]:grid-cols-3 gap-6 justify-center">
         <div
           v-for="(service, index) in services"
           :key="index"
-          class="col-lg-4 col-md-6 col-12"
         >
-          <div class="service-card">
+          <div class="group bg-[#0d0d0e] border border-white/10 rounded-[24px] px-6 py-[30px] md:px-8 md:pt-[38px] md:pb-[42px] h-full flex flex-col items-start justify-start transition-all duration-350 ease-[cubic-bezier(0.16,1,0.3,1)] box-border hover:-translate-y-2 hover:border-[#f3c442] hover:bg-[#141416] hover:shadow-[0_20px_40px_-10px_rgba(0,0,0,0.7)]">
             <!-- Icon Bubble -->
-            <div class="service-icon-bubble">
+            <div class="w-[56px] h-[56px] rounded-full bg-[#1f1f23] text-white flex items-center justify-center mb-[30px] transition-all duration-300 border border-white/8 group-hover:bg-[#f3c442] group-hover:text-black group-hover:border-[#f3c442] group-hover:scale-[1.08]">
               <!-- Yin-Yang Icon for Brand Identity -->
               <svg
                 v-if="service.iconType === 'yinyang'"
-                class="service-icon-svg"
+                class="w-[26px] h-[26px]"
                 viewBox="0 0 24 24"
                 fill="currentColor"
               >
@@ -31,7 +30,7 @@
               <!-- Vector / Bounding Box Icon for Website Design -->
               <svg
                 v-else-if="service.iconType === 'layout'"
-                class="service-icon-svg"
+                class="w-[26px] h-[26px]"
                 viewBox="0 0 24 24"
                 fill="none"
                 stroke="currentColor"
@@ -52,7 +51,7 @@
               <!-- Layers / Stack Icon for Application Design -->
               <svg
                 v-else-if="service.iconType === 'layers'"
-                class="service-icon-svg"
+                class="w-[26px] h-[26px]"
                 viewBox="0 0 24 24"
                 fill="none"
                 stroke="currentColor"
@@ -70,12 +69,12 @@
             </div>
 
             <!-- Card Title -->
-            <h3 class="service-card-title">
+            <h3 class="font-[var(--ff-syne)] text-[22px] font-bold text-white! mb-[14px] leading-[1.3] tracking-[-0.01em]">
               {{ service.title }}
             </h3>
 
             <!-- Card Description -->
-            <p class="service-card-desc mb-0">
+            <p class="font-[var(--ff-manrope)] text-[15px] font-normal leading-[1.65] text-white/70 transition-colors duration-300 mb-0 group-hover:text-white/90">
               {{ service.description }}
             </p>
           </div>
@@ -89,7 +88,7 @@
 import { servicesData } from '~/model'
 import type { Service } from '~/model'
 
-const props = withDefaults(
+withDefaults(
   defineProps<{
     services?: Service[]
   }>(),
@@ -98,118 +97,3 @@ const props = withDefaults(
   }
 )
 </script>
-
-<style scoped>
-/* Full Section Background: Pure Black with Full Viewport Height */
-.service-section {
-  background-color: #000000;
-  color: #ffffff;
-  min-height: 100vh;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 80px 0;
-  box-sizing: border-box;
-  transition: background-color 0.3s ease;
-}
-
-/* Headline Styling */
-.service-headline {
-  font-family: var(--ff-syne), 'Syne', sans-serif;
-  font-size: clamp(2rem, 3.8vw, 3rem);
-  font-weight: 700;
-  line-height: 1.25;
-  color: #ffffff;
-  letter-spacing: -0.02em;
-  max-width: 820px;
-  margin: 0 auto;
-}
-
-/* Highlight accent matching the warm golden/yellow in design */
-.highlight-accent {
-  color: #f3c442;
-}
-
-/* Service Card Container: Black Background with White Text */
-.service-card {
-  background-color: #0d0d0e;
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 24px;
-  padding: 38px 32px 42px;
-  height: 100%;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  justify-content: flex-start;
-  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
-  box-sizing: border-box;
-}
-
-.service-card:hover {
-  transform: translateY(-8px);
-  border-color: #f3c442;
-  background-color: #141416;
-  box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.7);
-}
-
-/* Circular Top Icon Bubble */
-.service-icon-bubble {
-  width: 56px;
-  height: 56px;
-  border-radius: 50%;
-  background-color: #1f1f23;
-  color: #ffffff;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  margin-bottom: 30px;
-  transition: all 0.3s ease;
-  border: 1px solid rgba(255, 255, 255, 0.08);
-}
-
-.service-card:hover .service-icon-bubble {
-  background-color: #f3c442;
-  color: #000000;
-  border-color: #f3c442;
-  transform: scale(1.08);
-}
-
-.service-icon-svg {
-  width: 26px;
-  height: 26px;
-}
-
-/* Card Title: Crisp White */
-.service-card-title {
-  font-family: var(--ff-syne), 'Syne', sans-serif;
-  font-size: 22px;
-  font-weight: 700;
-  color: #ffffff;
-  margin-bottom: 14px;
-  line-height: 1.3;
-  letter-spacing: -0.01em;
-}
-
-/* Card Description: Light Grey / White Readable Text */
-.service-card-desc {
-  font-family: var(--ff-manrope), 'Manrope', sans-serif;
-  font-size: 15px;
-  font-weight: 400;
-  line-height: 1.65;
-  color: rgba(255, 255, 255, 0.7);
-  transition: color 0.3s ease;
-}
-
-.service-card:hover .service-card-desc {
-  color: rgba(255, 255, 255, 0.9);
-}
-
-@media (max-width: 767.98px) {
-  .service-section {
-    padding: 60px 0;
-  }
-  .service-card {
-    padding: 30px 24px 34px;
-  }
-}
-</style>

@@ -1,42 +1,57 @@
 <template>
-  <div class="admin-messages-view">
+  <div>
     <!-- Header -->
-    <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-4">
+    <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
       <div>
-        <h1 class="page-headline mb-1">Client Inquiries & Messages</h1>
-        <p class="text-muted mb-0 fs-7">Review and respond to client outreach, project requests, and messages submitted from the contact section.</p>
+        <h1 class="font-[var(--ff-syne)] font-extrabold text-[1.8rem] mb-1">Client Inquiries &amp; Messages</h1>
+        <p class="text-[#6b7280] dark:text-[#9ca3af] mb-0 text-[0.85rem]">Review and respond to client outreach, project requests, and messages submitted from the contact section.</p>
       </div>
 
-      <div class="d-flex align-items-center gap-2">
+      <div class="flex items-center gap-2">
         <button
           type="button"
-          class="btn btn-outline-secondary rounded-pill px-3 fs-7"
+          class="border border-[#d1d5db] dark:border-[#374151] text-[#4b5563] dark:text-[#d1d5db] hover:bg-[#f3f4f6] dark:hover:bg-[#1f2937] rounded-full px-3.5 py-1.5 text-[0.85rem] font-semibold bg-transparent cursor-pointer transition-colors"
           @click="loadMessages"
         >
-          <i class="bi bi-arrow-repeat me-1"></i> Refresh
+          <i class="bi bi-arrow-repeat mr-1"></i> Refresh
         </button>
       </div>
     </div>
 
     <!-- Filter Pills -->
-    <div class="d-flex flex-wrap align-items-center gap-2 mb-4">
+    <div class="flex flex-wrap items-center gap-2 mb-6">
       <button
         type="button"
-        :class="['btn-filter rounded-pill px-3 py-1 fs-7 fw-bold', { active: filterStatus === 'all' }]"
+        :class="[
+          'rounded-full px-3.5 py-1.5 text-[0.85rem] font-bold border cursor-pointer transition-all duration-200',
+          filterStatus === 'all'
+            ? 'bg-[#e76f2b] border-[#e76f2b] text-white'
+            : 'bg-[#f3f4f6] dark:bg-[#17171d] border-[#e5e7eb] dark:border-[#262632] text-[#4b5563] dark:text-[#9ca3af]'
+        ]"
         @click="filterStatus = 'all'"
       >
         All Messages ({{ messages.length }})
       </button>
       <button
         type="button"
-        :class="['btn-filter rounded-pill px-3 py-1 fs-7 fw-bold', { active: filterStatus === 'unread' }]"
+        :class="[
+          'rounded-full px-3.5 py-1.5 text-[0.85rem] font-bold border cursor-pointer transition-all duration-200',
+          filterStatus === 'unread'
+            ? 'bg-[#e76f2b] border-[#e76f2b] text-white'
+            : 'bg-[#f3f4f6] dark:bg-[#17171d] border-[#e5e7eb] dark:border-[#262632] text-[#4b5563] dark:text-[#9ca3af]'
+        ]"
         @click="filterStatus = 'unread'"
       >
         Unread ({{ unreadCount }})
       </button>
       <button
         type="button"
-        :class="['btn-filter rounded-pill px-3 py-1 fs-7 fw-bold', { active: filterStatus === 'read' }]"
+        :class="[
+          'rounded-full px-3.5 py-1.5 text-[0.85rem] font-bold border cursor-pointer transition-all duration-200',
+          filterStatus === 'read'
+            ? 'bg-[#e76f2b] border-[#e76f2b] text-white'
+            : 'bg-[#f3f4f6] dark:bg-[#17171d] border-[#e5e7eb] dark:border-[#262632] text-[#4b5563] dark:text-[#9ca3af]'
+        ]"
         @click="filterStatus = 'read'"
       >
         Read ({{ messages.length - unreadCount }})
@@ -44,38 +59,45 @@
     </div>
 
     <!-- Empty State -->
-    <div v-if="filteredMessages.length === 0" class="admin-panel p-5 rounded-4 text-center text-muted">
-      <i class="bi bi-inbox-fill fs-1 d-block mb-3 text-secondary"></i>
-      <h3 class="fs-5 fw-bold mb-1">No Messages Found</h3>
-      <p class="mb-0 fs-7">There are no client inquiries matching the selected filter.</p>
+    <div v-if="filteredMessages.length === 0" class="bg-white dark:bg-[#121217] border border-[#e5e7eb] dark:border-[#22222a] p-12 rounded-2xl text-center text-[#6b7280] dark:text-[#9ca3af]">
+      <i class="bi bi-inbox-fill text-4xl block mb-4 text-[#9ca3af]"></i>
+      <h3 class="text-xl font-bold mb-1">No Messages Found</h3>
+      <p class="mb-0 text-[0.85rem]">There are no client inquiries matching the selected filter.</p>
     </div>
 
     <!-- Messages List -->
-    <div v-else class="d-flex flex-column gap-3">
+    <div v-else class="flex flex-col gap-4">
       <div
         v-for="msg in filteredMessages"
         :key="msg.id"
         :class="[
-          'message-inbox-card p-4 rounded-4 transition-all',
-          { 'is-unread': !msg.isRead }
+          'border border-[#e5e7eb] dark:border-[#22222a] p-6 rounded-2xl transition-all',
+          !msg.isRead
+            ? 'border-l-4 border-l-[#e76f2b] bg-[#e76f2b]/3 dark:bg-[#e76f2b]/6'
+            : 'bg-white dark:bg-[#121217]'
         ]"
       >
-        <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-2">
-          <div class="d-flex align-items-center gap-3">
-            <span :class="['status-dot', msg.isRead ? 'read' : 'unread']"></span>
+        <div class="flex flex-wrap items-center justify-between gap-4 mb-2">
+          <div class="flex items-center gap-3">
+            <span
+              :class="[
+                'w-[9px] h-[9px] rounded-full',
+                !msg.isRead ? 'bg-[#e76f2b] shadow-[0_0_6px_#e76f2b]' : 'bg-[#9ca3af]'
+              ]"
+            ></span>
             <div>
-              <h3 class="sender-name mb-0 fs-6 fw-bold">{{ msg.name }}</h3>
-              <a :href="`mailto:${msg.email}`" class="sender-email fs-8 text-decoration-none text-muted">
+              <h3 class="mb-0 text-base font-bold">{{ msg.name }}</h3>
+              <a :href="`mailto:${msg.email}`" class="text-[0.75rem] no-underline text-[#6b7280] dark:text-[#9ca3af] hover:text-[#e76f2b]">
                 {{ msg.email }}
               </a>
             </div>
           </div>
 
-          <div class="d-flex align-items-center gap-2">
-            <span class="message-time text-muted fs-8">{{ formatTime(msg.createdAt) }}</span>
+          <div class="flex items-center gap-2">
+            <span class="text-[#6b7280] dark:text-[#9ca3af] text-[0.75rem]">{{ formatTime(msg.createdAt) }}</span>
             <button
               type="button"
-              class="btn btn-sm btn-icon-round"
+              class="w-8 h-8 rounded-full border border-[#e5e7eb] dark:border-[#2b2b36] bg-transparent inline-flex items-center justify-center cursor-pointer text-[#6b7280] dark:text-[#9ca3af] hover:bg-[#f3f4f6] dark:hover:bg-[#1c1c24] transition-colors"
               :title="msg.isRead ? 'Mark as Unread' : 'Mark as Read'"
               @click="toggleReadState(msg)"
             >
@@ -83,7 +105,7 @@
             </button>
             <button
               type="button"
-              class="btn btn-sm btn-icon-round text-danger"
+              class="w-8 h-8 rounded-full border border-[#e5e7eb] dark:border-[#2b2b36] bg-transparent inline-flex items-center justify-center cursor-pointer text-[#ef4444] hover:bg-[#f3f4f6] dark:hover:bg-[#1c1c24] transition-colors"
               title="Delete Message"
               @click="confirmDeleteMessage(msg.id)"
             >
@@ -92,18 +114,18 @@
           </div>
         </div>
 
-        <h4 class="message-subject fs-7 fw-bold mb-1">{{ msg.subject || 'Direct Contact Form Submission' }}</h4>
-        <p class="message-body-preview fs-7 text-secondary mb-3">{{ msg.message }}</p>
+        <h4 class="text-[0.85rem] font-bold mb-1">{{ msg.subject || 'Direct Contact Form Submission' }}</h4>
+        <p class="text-[0.85rem] text-[#4b5563] dark:text-[#d1d5db] mb-4">{{ msg.message }}</p>
 
-        <div class="d-flex align-items-center justify-content-between pt-2 border-top">
-          <span v-if="msg.phone" class="text-muted fs-8">
-            <i class="bi bi-telephone me-1"></i> {{ msg.phone }}
+        <div class="flex items-center justify-between pt-3 border-t border-[#e5e7eb] dark:border-[#22222a]">
+          <span v-if="msg.phone" class="text-[#6b7280] dark:text-[#9ca3af] text-[0.75rem]">
+            <i class="bi bi-telephone mr-1"></i> {{ msg.phone }}
           </span>
-          <span v-else class="text-muted fs-8">Online submission</span>
+          <span v-else class="text-[#6b7280] dark:text-[#9ca3af] text-[0.75rem]">Online submission</span>
 
           <a
             :href="`mailto:${msg.email}?subject=Re: ${encodeURIComponent(msg.subject || 'Portfolio Inquiry')}`"
-            class="btn-reply-email text-decoration-none fs-8 fw-bold d-inline-flex align-items-center gap-1.5"
+            class="text-[#e76f2b] hover:underline no-underline text-[0.75rem] font-bold inline-flex items-center gap-1.5"
           >
             <i class="bi bi-reply-fill"></i>
             <span>Reply via Email</span>
@@ -174,146 +196,3 @@ const formatTime = (isoString?: string) => {
   })
 }
 </script>
-
-<style scoped>
-.page-headline {
-  font-family: var(--ff-syne), 'Syne', sans-serif;
-  font-weight: 800;
-  font-size: 1.8rem;
-}
-
-.btn-filter {
-  background-color: #f3f4f6;
-  border: 1px solid #e5e7eb;
-  color: #4b5563;
-  cursor: pointer;
-  transition: all 0.2s ease;
-}
-
-:global(.dark) .btn-filter {
-  background-color: #17171d;
-  border-color: #262632;
-  color: #9ca3af;
-}
-
-.btn-filter.active {
-  background-color: #e76f2b;
-  border-color: #e76f2b;
-  color: #ffffff;
-}
-
-.message-inbox-card {
-  background-color: #ffffff;
-  border: 1px solid #e5e7eb;
-}
-
-:global(.dark) .message-inbox-card {
-  background-color: #121217;
-  border-color: #22222a;
-}
-
-.message-inbox-card.is-unread {
-  border-left: 4px solid #e76f2b;
-  background-color: rgba(231, 111, 43, 0.03);
-}
-
-:global(.dark) .message-inbox-card.is-unread {
-  background-color: rgba(231, 111, 43, 0.06);
-}
-
-.status-dot {
-  width: 9px;
-  height: 9px;
-  border-radius: 50%;
-}
-
-.status-dot.unread {
-  background-color: #e76f2b;
-  box-shadow: 0 0 6px #e76f2b;
-}
-
-.status-dot.read {
-  background-color: #9ca3af;
-}
-
-.btn-icon-round {
-  width: 32px;
-  height: 32px;
-  border-radius: 50%;
-  border: 1px solid #e5e7eb;
-  background: none;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  color: #6b7280;
-}
-
-:global(.dark) .btn-icon-round {
-  border-color: #2b2b36;
-  color: #9ca3af;
-}
-
-.btn-icon-round:hover {
-  background-color: #f3f4f6;
-}
-
-:global(.dark) .btn-icon-round:hover {
-  background-color: #1c1c24;
-}
-
-.btn-reply-email {
-  color: #e76f2b;
-}
-
-.btn-reply-email:hover {
-  text-decoration: underline !important;
-}
-
-.fs-7 { font-size: 0.85rem; }
-.fs-8 { font-size: 0.75rem; }
-
-/* All forms: black text and white background */
-.form-control,
-.form-select,
-input,
-textarea,
-select {
-  background-color: #ffffff !important;
-  color: #000000 !important;
-  border: 1.5px solid #d1d5db !important;
-  font-weight: 500 !important;
-}
-
-.form-control::placeholder,
-input::placeholder,
-textarea::placeholder {
-  color: #64748b !important;
-  opacity: 1 !important;
-}
-
-.form-control:focus,
-.form-select:focus,
-input:focus,
-textarea:focus,
-select:focus {
-  background-color: #ffffff !important;
-  color: #000000 !important;
-  border-color: #e76f2b !important;
-  box-shadow: 0 0 0 3px rgba(231, 111, 43, 0.25) !important;
-}
-
-select option {
-  background-color: #ffffff !important;
-  color: #000000 !important;
-}
-
-.form-label {
-  color: #111827;
-  font-weight: 700;
-}
-
-:global(.dark) .form-label {
-  color: #f9fafb !important;
-}
-</style>

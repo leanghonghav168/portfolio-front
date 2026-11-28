@@ -1,15 +1,15 @@
 <template>
-  <div class="admin-projects-view">
+  <div>
     <!-- Header Row -->
-    <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-4">
+    <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
       <div>
-        <h1 class="page-headline mb-1">Projects & Case Studies</h1>
-        <p class="text-muted mb-0 fs-7">Manage, update, and publish showcase projects displayed on your portfolio.</p>
+        <h1 class="font-[var(--ff-syne)] font-extrabold text-[1.8rem] mb-1">Projects &amp; Case Studies</h1>
+        <p class="text-[#6b7280] dark:text-[#9ca3af] mb-0 text-[0.85rem]">Manage, update, and publish showcase projects displayed on your portfolio.</p>
       </div>
 
       <button
         type="button"
-        class="btn-primary-admin"
+        class="bg-gradient-to-br from-[#e76f2b] to-[#f39c12] text-white font-bold text-[0.875rem] px-5 py-2.5 rounded-[10px] inline-flex items-center gap-2 border-0 shadow-[0_4px_14px_rgba(231,111,43,0.25)] cursor-pointer hover:opacity-95"
         @click="openCreateModal"
       >
         <i class="bi bi-plus-circle"></i>
@@ -18,24 +18,29 @@
     </div>
 
     <!-- Search & Filter Bar -->
-    <div class="filter-bar p-3 rounded-4 mb-4 d-flex flex-wrap align-items-center justify-content-between gap-3">
-      <div class="search-input-wrapper position-relative flex-grow-1" style="max-width: 380px;">
-        <i class="bi bi-search position-absolute top-50 start-3 translate-middle-y text-muted"></i>
+    <div class="bg-white dark:bg-[#121217] border border-[#e5e7eb] dark:border-[#22222a] p-3 rounded-2xl mb-6 flex flex-wrap items-center justify-between gap-4">
+      <div class="relative flex-1 max-w-[380px]">
+        <i class="bi bi-search absolute top-1/2 left-4 -translate-y-1/2 text-[#6b7280]"></i>
         <input
           v-model="searchQuery"
           type="text"
-          class="form-control rounded-pill ps-5"
+          class="w-full rounded-full pl-11 pr-4 py-2.5 bg-white text-black border-[1.5px] border-[#d1d5db] font-medium text-sm placeholder:text-slate-500 focus:border-[#e76f2b] focus:outline-none focus:ring-[3px] focus:ring-[#e76f2b]/25"
           placeholder="Search projects by title, client, tech..."
         />
       </div>
 
-      <div class="d-flex align-items-center gap-2">
-        <span class="fs-8 text-muted fw-bold text-uppercase">Filter:</span>
+      <div class="flex flex-wrap items-center gap-2">
+        <span class="text-[0.75rem] text-[#6b7280] dark:text-[#9ca3af] font-bold uppercase">Filter:</span>
         <button
           v-for="cat in availableCategories"
           :key="cat"
           type="button"
-          :class="['btn-filter rounded-pill px-3 py-1 fs-8', { active: activeFilter === cat }]"
+          :class="[
+            'rounded-full px-3 py-1 text-[0.75rem] font-semibold border cursor-pointer transition-all duration-200',
+            activeFilter === cat
+              ? 'bg-[#e76f2b] border-[#e76f2b] text-white'
+              : 'bg-[#f3f4f6] dark:bg-[#1a1a22] border-[#e5e7eb] dark:border-[#272733] text-[#4b5563] dark:text-[#9ca3af]'
+          ]"
           @click="activeFilter = cat"
         >
           {{ cat }}
@@ -44,71 +49,70 @@
     </div>
 
     <!-- Projects Grid -->
-    <div class="row g-4">
+    <div class="grid grid-cols-1 xl:grid-cols-2 gap-6">
       <div
         v-for="project in filteredProjects"
         :key="project.id"
-        class="col-xl-6 col-12"
       >
-        <div class="project-admin-card p-4 rounded-4 h-100 d-flex flex-column justify-content-between">
+        <div class="bg-white dark:bg-[#121217] border border-[#e5e7eb] dark:border-[#22222a] transition-all duration-200 hover:border-[#e76f2b] hover:-translate-y-0.5 p-6 rounded-2xl h-full flex flex-col justify-between">
           <div>
             <!-- Thumbnail & Badge -->
-            <div class="project-thumb-container position-relative rounded-3 overflow-hidden mb-3">
+            <div class="h-[200px] bg-[#0c0c0e] relative rounded-xl overflow-hidden mb-4">
               <img
                 :src="project.img"
                 :alt="project.title"
-                class="project-thumb-img w-100"
+                class="w-full h-full object-cover"
               />
-              <span class="project-id-badge position-absolute top-2 start-2">
+              <span class="bg-black/75 text-white text-[0.75rem] font-bold px-2 py-[3px] rounded-md backdrop-blur-xs absolute top-2.5 left-2.5">
                 #{{ project.id }}
               </span>
             </div>
 
             <!-- Tags Row -->
-            <div class="d-flex flex-wrap gap-1.5 mb-2">
+            <div class="flex flex-wrap gap-1.5 mb-2">
               <span
                 v-for="(cat, cIdx) in project.categoryTags"
                 :key="cIdx"
-                class="badge-category"
+                class="text-[0.7rem] font-bold px-2 py-0.5 rounded bg-[#e76f2b]/15 text-[#e76f2b]"
               >
                 {{ cat }}
               </span>
               <span
                 v-for="(tech, tIdx) in (project.techStack || []).slice(0, 3)"
                 :key="tIdx"
-                class="badge-tech"
+                class="text-[0.7rem] font-semibold px-2 py-0.5 rounded bg-[#f3f4f6] dark:bg-[#1c1c24] text-[#374151] dark:text-[#d1d5db]"
               >
                 {{ tech }}
               </span>
             </div>
 
             <!-- Title & Subtitle -->
-            <h3 class="project-card-title mb-1">{{ project.title }}</h3>
-            <p v-if="project.subtitle" class="project-card-subtitle text-muted fs-7 mb-3">
+            <h3 class="font-[var(--ff-syne)] font-extrabold text-[1.3rem] mb-1">{{ project.title }}</h3>
+            <p v-if="project.subtitle" class="text-[#6b7280] dark:text-[#9ca3af] text-[0.85rem] mb-3">
               {{ project.subtitle }}
             </p>
 
-            <p class="project-card-desc fs-7 text-secondary mb-3 line-clamp-3">
+            <p class="text-[0.85rem] text-[#6b7280] dark:text-[#9ca3af] mb-3 line-clamp-3">
               {{ project.description }}
             </p>
 
             <!-- Metadata Pills -->
-            <div class="meta-row d-flex flex-wrap gap-3 fs-8 text-muted mb-3 pt-2 border-top">
+            <div class="flex flex-wrap gap-3 text-[0.75rem] text-[#6b7280] dark:text-[#9ca3af] mb-3 pt-2 border-t border-[#e5e7eb] dark:border-[#22222a]">
               <span v-if="project.client"><strong>Client:</strong> {{ project.client }}</span>
               <span v-if="project.timeline"><strong>Timeline:</strong> {{ project.timeline }}</span>
-              <span v-if="project.impact" class="text-success fw-bold">{{ project.impact }}</span>
+              <span v-if="project.impact" class="text-[#16a34a] font-bold">{{ project.impact }}</span>
             </div>
           </div>
 
           <!-- Bottom Action Buttons -->
-          <div class="d-flex align-items-center justify-content-between pt-3 border-top mt-3">
-            <div class="d-flex align-items-center gap-2">
+          <div class="flex items-center justify-between pt-3 border-t border-[#e5e7eb] dark:border-[#22222a] mt-3">
+            <div class="flex items-center gap-2">
               <a
                 v-if="project.demoUrl"
                 :href="project.demoUrl"
                 target="_blank"
                 rel="noopener noreferrer"
-                class="btn-action-icon"
+                class="w-8 h-8 rounded-full border border-[#e5e7eb] dark:border-[#2b2b36] flex items-center justify-center text-[#4b5563] dark:text-[#9ca3af] no-underline text-[0.85rem] hover:bg-[#e76f2b] hover:text-white hover:border-[#e76f2b] transition-colors"
                 title="Live Demo"
               >
                 <i class="bi bi-box-arrow-up-right"></i>
@@ -118,24 +122,24 @@
                 :href="project.repoUrl"
                 target="_blank"
                 rel="noopener noreferrer"
-                class="btn-action-icon"
+                class="w-8 h-8 rounded-full border border-[#e5e7eb] dark:border-[#2b2b36] flex items-center justify-center text-[#4b5563] dark:text-[#9ca3af] no-underline text-[0.85rem] hover:bg-[#e76f2b] hover:text-white hover:border-[#e76f2b] transition-colors"
                 title="GitHub Repo"
               >
                 <i class="bi bi-github"></i>
               </a>
             </div>
 
-            <div class="d-flex align-items-center gap-2">
+            <div class="flex items-center gap-2">
               <button
                 type="button"
-                class="btn btn-sm btn-outline-primary rounded-pill px-3"
+                class="border border-blue-500 text-blue-600 dark:text-blue-400 hover:bg-blue-600 hover:text-white rounded-full px-3 py-1 text-xs font-semibold bg-transparent cursor-pointer transition-colors"
                 @click="openEditModal(project)"
               >
-                <i class="bi bi-pencil me-1"></i> Edit
+                <i class="bi bi-pencil mr-1"></i> Edit
               </button>
               <button
                 type="button"
-                class="btn btn-sm btn-outline-danger rounded-pill px-3"
+                class="border border-red-500 text-red-600 dark:text-red-400 hover:bg-red-600 hover:text-white rounded-full px-3 py-1 text-xs font-semibold bg-transparent cursor-pointer transition-colors"
                 @click="confirmDeleteProject(project.id)"
               >
                 <i class="bi bi-trash"></i>
@@ -149,159 +153,159 @@
     <!-- Edit / Create Modal -->
     <div
       v-if="isModalOpen"
-      class="modal-backdrop-custom position-fixed top-0 start-0 w-100 h-100 d-flex align-items-center justify-content-center z-50 p-3"
+      class="fixed inset-0 bg-black/65 backdrop-blur-xs flex items-center justify-center z-50 p-4"
       @click.self="isModalOpen = false"
     >
-      <div class="modal-card-custom p-4 p-md-5 rounded-4 shadow-lg w-100 position-relative modal-scrollable">
+      <div class="max-w-[760px] bg-white dark:bg-[#141419] border border-[#e5e7eb] dark:border-[#262630] dark:text-[#f1f1f5] p-6 md:p-10 rounded-2xl shadow-xl w-full relative max-h-[90vh] overflow-y-auto">
         <button
           type="button"
-          class="btn-close-modal position-absolute top-3 end-3"
+          class="bg-transparent border-0 text-xl text-[#9ca3af] hover:text-[#111827] dark:hover:text-white cursor-pointer absolute top-4 right-4"
           aria-label="Close"
           @click="isModalOpen = false"
         >
           <i class="bi bi-x-lg"></i>
         </button>
 
-        <h2 class="modal-headline mb-4">
+        <h2 class="font-[var(--ff-syne)] font-extrabold text-2xl mb-6">
           {{ editingProject.id ? 'Edit Project #' + editingProject.id : 'Create New Project' }}
         </h2>
 
         <form @submit.prevent="handleSaveProject">
-          <div class="row g-3">
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-4">
             <!-- Title -->
-            <div class="col-md-7 col-12">
-              <label class="form-label fw-bold fs-7">Project Title *</label>
+            <div class="col-span-1 md:col-span-7">
+              <label class="block font-bold text-[0.85rem] text-[#111827] dark:text-[#f9fafb] mb-1.5">Project Title *</label>
               <input
                 v-model="editingProject.title"
                 type="text"
-                class="form-control"
+                class="w-full rounded-[5px] bg-white text-black border-[1.5px] border-[#d1d5db] font-medium text-sm px-3.5 py-2.5 placeholder:text-slate-500 focus:border-[#e76f2b] focus:outline-none focus:ring-[3px] focus:ring-[#e76f2b]/25"
                 placeholder="e.g. Basinik Finance App"
                 required
               />
             </div>
 
             <!-- Client -->
-            <div class="col-md-5 col-12">
-              <label class="form-label fw-bold fs-7">Client</label>
+            <div class="col-span-1 md:col-span-5">
+              <label class="block font-bold text-[0.85rem] text-[#111827] dark:text-[#f9fafb] mb-1.5">Client</label>
               <input
                 v-model="editingProject.client"
                 type="text"
-                class="form-control"
+                class="w-full rounded-[5px] bg-white text-black border-[1.5px] border-[#d1d5db] font-medium text-sm px-3.5 py-2.5 placeholder:text-slate-500 focus:border-[#e76f2b] focus:outline-none focus:ring-[3px] focus:ring-[#e76f2b]/25"
                 placeholder="e.g. Basinik Capital Group"
               />
             </div>
 
             <!-- Subtitle -->
-            <div class="col-12">
-              <label class="form-label fw-bold fs-7">Subtitle / Pitch</label>
+            <div class="col-span-1 md:col-span-12">
+              <label class="block font-bold text-[0.85rem] text-[#111827] dark:text-[#f9fafb] mb-1.5">Subtitle / Pitch</label>
               <input
                 v-model="editingProject.subtitle"
                 type="text"
-                class="form-control"
+                class="w-full rounded-[5px] bg-white text-black border-[1.5px] border-[#d1d5db] font-medium text-sm px-3.5 py-2.5 placeholder:text-slate-500 focus:border-[#e76f2b] focus:outline-none focus:ring-[3px] focus:ring-[#e76f2b]/25"
                 placeholder="e.g. Next-Generation Wealth Management & Real-Time Portfolio Intelligence"
               />
             </div>
 
-            <!-- Image URL -->
-            <div class="col-md-8 col-12">
-              <label class="form-label fw-bold fs-7">Thumbnail Image URL *</label>
-              <input
+            <!-- Thumbnail Image -->
+            <div class="col-span-1 md:col-span-8">
+              <AdminImageUploadField
                 v-model="editingProject.img"
-                type="text"
-                class="form-control"
+                label="Thumbnail Image"
+                folder="projects"
                 placeholder="/images/projects/basinik-finance.jpg"
+                preview-shape="landscape"
                 required
               />
             </div>
 
             <!-- Timeline -->
-            <div class="col-md-4 col-12">
-              <label class="form-label fw-bold fs-7">Timeline</label>
+            <div class="col-span-1 md:col-span-4">
+              <label class="block font-bold text-[0.85rem] text-[#111827] dark:text-[#f9fafb] mb-1.5">Timeline</label>
               <input
                 v-model="editingProject.timeline"
                 type="text"
-                class="form-control"
+                class="w-full rounded-[5px] bg-white text-black border-[1.5px] border-[#d1d5db] font-medium text-sm px-3.5 py-2.5 placeholder:text-slate-500 focus:border-[#e76f2b] focus:outline-none focus:ring-[3px] focus:ring-[#e76f2b]/25"
                 placeholder="e.g. 3 Months (2024)"
               />
             </div>
 
             <!-- Category Tags (comma separated) -->
-            <div class="col-md-6 col-12">
-              <label class="form-label fw-bold fs-7">Category Tags (comma separated)</label>
+            <div class="col-span-1 md:col-span-6">
+              <label class="block font-bold text-[0.85rem] text-[#111827] dark:text-[#f9fafb] mb-1.5">Category Tags (comma separated)</label>
               <input
                 v-model="categoryTagsInput"
                 type="text"
-                class="form-control"
+                class="w-full rounded-[5px] bg-white text-black border-[1.5px] border-[#d1d5db] font-medium text-sm px-3.5 py-2.5 placeholder:text-slate-500 focus:border-[#e76f2b] focus:outline-none focus:ring-[3px] focus:ring-[#e76f2b]/25"
                 placeholder="APP, DEVELOPMENT, FINTECH"
               />
             </div>
 
             <!-- Tech Stack (comma separated) -->
-            <div class="col-md-6 col-12">
-              <label class="form-label fw-bold fs-7">Tech Stack (comma separated)</label>
+            <div class="col-span-1 md:col-span-6">
+              <label class="block font-bold text-[0.85rem] text-[#111827] dark:text-[#f9fafb] mb-1.5">Tech Stack (comma separated)</label>
               <input
                 v-model="techStackInput"
                 type="text"
-                class="form-control"
+                class="w-full rounded-[5px] bg-white text-black border-[1.5px] border-[#d1d5db] font-medium text-sm px-3.5 py-2.5 placeholder:text-slate-500 focus:border-[#e76f2b] focus:outline-none focus:ring-[3px] focus:ring-[#e76f2b]/25"
                 placeholder="Nuxt 3, Vue 3, PostgreSQL, Tailwind"
               />
             </div>
 
             <!-- Description -->
-            <div class="col-12">
-              <label class="form-label fw-bold fs-7">Overview Description</label>
+            <div class="col-span-1 md:col-span-12">
+              <label class="block font-bold text-[0.85rem] text-[#111827] dark:text-[#f9fafb] mb-1.5">Overview Description</label>
               <textarea
                 v-model="editingProject.description"
                 rows="3"
-                class="form-control"
+                class="w-full rounded-[5px] bg-white text-black border-[1.5px] border-[#d1d5db] font-medium text-sm px-3.5 py-2.5 placeholder:text-slate-500 focus:border-[#e76f2b] focus:outline-none focus:ring-[3px] focus:ring-[#e76f2b]/25"
                 placeholder="Describe the solution, customer problem, and architecture..."
               ></textarea>
             </div>
 
             <!-- Deliverables (one per line) -->
-            <div class="col-12">
-              <label class="form-label fw-bold fs-7">Key Deliverables (one per line)</label>
+            <div class="col-span-1 md:col-span-12">
+              <label class="block font-bold text-[0.85rem] text-[#111827] dark:text-[#f9fafb] mb-1.5">Key Deliverables (one per line)</label>
               <textarea
                 v-model="deliverablesInput"
                 rows="4"
-                class="form-control"
+                class="w-full rounded-[5px] bg-white text-black border-[1.5px] border-[#d1d5db] font-medium text-sm px-3.5 py-2.5 placeholder:text-slate-500 focus:border-[#e76f2b] focus:outline-none focus:ring-[3px] focus:ring-[#e76f2b]/25"
                 placeholder="Engineered an enterprise design system in Figma...&#10;Constructed real-time WebSocket charts..."
               ></textarea>
             </div>
 
             <!-- Demo URL & Repo URL -->
-            <div class="col-md-6 col-12">
-              <label class="form-label fw-bold fs-7">Live Demo URL</label>
+            <div class="col-span-1 md:col-span-6">
+              <label class="block font-bold text-[0.85rem] text-[#111827] dark:text-[#f9fafb] mb-1.5">Live Demo URL</label>
               <input
                 v-model="editingProject.demoUrl"
                 type="url"
-                class="form-control"
+                class="w-full rounded-[5px] bg-white text-black border-[1.5px] border-[#d1d5db] font-medium text-sm px-3.5 py-2.5 placeholder:text-slate-500 focus:border-[#e76f2b] focus:outline-none focus:ring-[3px] focus:ring-[#e76f2b]/25"
                 placeholder="https://example.com"
               />
             </div>
 
-            <div class="col-md-6 col-12">
-              <label class="form-label fw-bold fs-7">GitHub Repository URL</label>
+            <div class="col-span-1 md:col-span-6">
+              <label class="block font-bold text-[0.85rem] text-[#111827] dark:text-[#f9fafb] mb-1.5">GitHub Repository URL</label>
               <input
                 v-model="editingProject.repoUrl"
                 type="url"
-                class="form-control"
+                class="w-full rounded-[5px] bg-white text-black border-[1.5px] border-[#d1d5db] font-medium text-sm px-3.5 py-2.5 placeholder:text-slate-500 focus:border-[#e76f2b] focus:outline-none focus:ring-[3px] focus:ring-[#e76f2b]/25"
                 placeholder="https://github.com/user/repo"
               />
             </div>
           </div>
 
-          <div class="d-flex align-items-center justify-content-end gap-3 mt-4 pt-3 border-top">
+          <div class="flex items-center justify-end gap-3 mt-6 pt-4 border-t border-[#e5e7eb] dark:border-[#262630]">
             <button
               type="button"
-              class="btn btn-secondary rounded-pill px-4"
+              class="bg-[#6b7280] text-white hover:bg-[#4b5563] border-0 rounded-full px-5 py-2 text-sm font-semibold cursor-pointer transition-colors"
               @click="isModalOpen = false"
             >
               Cancel
             </button>
             <button
               type="submit"
-              class="btn-primary-admin"
+              class="bg-gradient-to-br from-[#e76f2b] to-[#f39c12] text-white font-bold text-[0.875rem] px-5 py-2.5 rounded-[10px] inline-flex items-center gap-2 border-0 shadow-[0_4px_14px_rgba(231,111,43,0.25)] cursor-pointer disabled:opacity-60"
               :disabled="isSaving"
             >
               <span>{{ isSaving ? 'Saving...' : 'Save Project' }}</span>
@@ -456,7 +460,7 @@ const confirmDeleteProject = async (id: number) => {
     try {
       await deleteProject(id)
       await refresh()
-    } catch (err) {
+    } catch {
       if (portfolioData.value) {
         portfolioData.value.projects = portfolioData.value.projects.filter(p => p.id !== id)
       }
@@ -464,222 +468,3 @@ const confirmDeleteProject = async (id: number) => {
   }
 }
 </script>
-
-<style scoped>
-.page-headline {
-  font-family: var(--ff-syne), 'Syne', sans-serif;
-  font-weight: 800;
-  font-size: 1.8rem;
-}
-
-.filter-bar {
-  background-color: #ffffff;
-  border: 1px solid #e5e7eb;
-}
-
-:global(.dark) .filter-bar {
-  background-color: #121217;
-  border-color: #22222a;
-}
-
-.btn-filter {
-  background-color: #f3f4f6;
-  border: 1px solid #e5e7eb;
-  color: #4b5563;
-  cursor: pointer;
-  font-weight: 600;
-  transition: all 0.2s ease;
-}
-
-:global(.dark) .btn-filter {
-  background-color: #1a1a22;
-  border-color: #272733;
-  color: #9ca3af;
-}
-
-.btn-filter.active {
-  background-color: #e76f2b;
-  border-color: #e76f2b;
-  color: #ffffff;
-}
-
-/* Project Card */
-.project-admin-card {
-  background-color: #ffffff;
-  border: 1px solid #e5e7eb;
-  transition: transform 0.2s ease, border-color 0.2s ease;
-}
-
-:global(.dark) .project-admin-card {
-  background-color: #121217;
-  border-color: #22222a;
-}
-
-.project-admin-card:hover {
-  border-color: #e76f2b;
-  transform: translateY(-2px);
-}
-
-.project-thumb-container {
-  height: 200px;
-  background-color: #0c0c0e;
-}
-
-.project-thumb-img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-.project-id-badge {
-  background-color: rgba(0, 0, 0, 0.75);
-  color: #ffffff;
-  font-size: 0.75rem;
-  font-weight: 700;
-  padding: 3px 8px;
-  border-radius: 6px;
-  backdrop-filter: blur(4px);
-}
-
-.project-card-title {
-  font-family: var(--ff-syne), 'Syne', sans-serif;
-  font-weight: 800;
-  font-size: 1.3rem;
-}
-
-.badge-category {
-  font-size: 0.7rem;
-  font-weight: 700;
-  padding: 2px 8px;
-  border-radius: 4px;
-  background-color: rgba(231, 111, 43, 0.15);
-  color: #e76f2b;
-}
-
-.badge-tech {
-  font-size: 0.7rem;
-  font-weight: 600;
-  padding: 2px 8px;
-  border-radius: 4px;
-  background-color: #f3f4f6;
-  color: #374151;
-}
-
-:global(.dark) .badge-tech {
-  background-color: #1c1c24;
-  color: #d1d5db;
-}
-
-.btn-action-icon {
-  width: 32px;
-  height: 32px;
-  border-radius: 50%;
-  border: 1px solid #e5e7eb;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: #4b5563;
-  text-decoration: none;
-  font-size: 0.85rem;
-}
-
-:global(.dark) .btn-action-icon {
-  border-color: #2b2b36;
-  color: #9ca3af;
-}
-
-.btn-action-icon:hover {
-  background-color: #e76f2b;
-  color: #ffffff;
-  border-color: #e76f2b;
-}
-
-.btn-primary-admin {
-  background: linear-gradient(135deg, #e76f2b 0%, #f39c12 100%);
-  color: #ffffff;
-  font-weight: 700;
-  font-size: 0.875rem;
-  padding: 10px 20px;
-  border-radius: 10px;
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  border: none;
-  box-shadow: 0 4px 14px rgba(231, 111, 43, 0.25);
-  cursor: pointer;
-}
-
-.modal-backdrop-custom {
-  background-color: rgba(0, 0, 0, 0.65);
-  backdrop-filter: blur(4px);
-}
-
-.modal-card-custom {
-  max-width: 760px;
-  background-color: #ffffff;
-  border: 1px solid #e5e7eb;
-}
-
-:global(.dark) .modal-card-custom {
-  background-color: #141419;
-  border-color: #262630;
-  color: #f1f1f5;
-}
-
-.modal-scrollable {
-  max-height: 90vh;
-  overflow-y: auto;
-}
-
-.modal-headline {
-  font-family: var(--ff-syne), 'Syne', sans-serif;
-  font-weight: 800;
-  font-size: 1.5rem;
-}
-
-.btn-close-modal {
-  background: none;
-  border: none;
-  font-size: 1.25rem;
-  color: #9ca3af;
-  cursor: pointer;
-}
-
-.fs-7 { font-size: 0.85rem; }
-.fs-8 { font-size: 0.75rem; }
-.line-clamp-3 {
-  display: -webkit-box;
-  -webkit-line-clamp: 3;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-}
-
-/* All forms: black text and white background */
-.form-control,
-input,
-textarea,
-select {
-  background-color: #ffffff !important;
-  color: #000000 !important;
-  border: 1.5px solid #d1d5db !important;
-  font-weight: 500 !important;
-}
-
-.form-control:focus,
-input:focus,
-textarea:focus,
-select:focus {
-  background-color: #ffffff !important;
-  color: #000000 !important;
-  border-color: #e76f2b !important;
-  box-shadow: 0 0 0 3px rgba(231, 111, 43, 0.25) !important;
-}
-
-.form-label {
-  color: #111827;
-}
-
-:global(.dark) .form-label {
-  color: #f9fafb !important;
-}
-</style>

@@ -3,69 +3,88 @@
     <!-- Overlay backdrop -->
     <div
       v-if="isOpen"
-      class="offcanvas-backdrop fade show"
-      style="z-index: 99998; background: rgba(0,0,0,0.5);"
+      class="fixed inset-0 z-99998 bg-black/50 transition-opacity"
       @click="$emit('close')"
     ></div>
 
     <!-- Slide-out Sidebar -->
-    <div :class="['subside-barmenu sub-contact', { active: isOpen }]">
-      <div class="remove-click d-flex justify-content-center align-items-center" @click="$emit('close')">
-        <i class="bi bi-x-lg text-white"></i>
+    <div
+      :class="[
+        'w-[319px] h-full fixed z-99999 bg-[#f3f3f3] dark:bg-[#272727] top-0 transition-all duration-400 overflow-y-auto',
+        isOpen ? 'right-0' : '-right-[320px]'
+      ]"
+    >
+      <div
+        class="w-10 h-10 bg-[#0f0e0e] dark:bg-white/10 p-[5px] rounded-[6px] mt-[10px] mr-[10px] mb-[10px] ml-auto flex justify-center items-center cursor-pointer"
+        @click="$emit('close')"
+      >
+        <i class="bi bi-x-lg text-white text-[22px]"></i>
       </div>
-      <div class="sub-contact-wrapper d-grid">
-        <NuxtLink to="/" class="logo side-logo d-inline-flex align-items-center mb-2" @click="$emit('close')">
+      <div class="grid px-5 py-10">
+        <NuxtLink to="/" class="inline-flex items-center mb-5" @click="$emit('close')">
           <img
             src="/images/logo-white.png"
             alt="Leang Honghav"
-            class="side-logo-img"
+            class="h-[28px] w-auto max-w-[220px] object-contain block transition-transform duration-200 hover:scale-[1.02]"
           />
         </NuxtLink>
-        <p>
-          Discover the personal portfolio of Leang Honghav, Lead Product Designer & Full-Stack UI Developer. Showcasing design systems, web applications, and modern UI/UX solutions.
+        <p class="text-[14px] mb-10 text-[#0f0e0e] dark:text-white leading-[162%]">
+          Discover the personal portfolio of Leang Honghav, Lead Product Designer &amp; Full-Stack UI Developer. Showcasing design systems, web applications, and modern UI/UX solutions.
         </p>
-        <div class="sub-contact-left d-grid">
-          <div class="sub-contac-item">
-            <div class="address-widget">
-              <span class="address d-block text-uppercase text-muted fw-bold" style="font-size: 12px; letter-spacing: 1px;">Address</span>
-              <span class="textp">Victoria Street, London</span>
+        <div class="grid gap-6 mb-10">
+          <div class="flex items-center gap-[15px]">
+            <div>
+              <span class="block uppercase font-[var(--ff-syne)] text-[14px] font-bold text-[#ff6b00] mb-2">Address</span>
+              <span class="font-[var(--ff-manrope)] text-[16px] font-medium leading-[120%] text-[#0f0e0e] dark:text-white">Victoria Street, London</span>
             </div>
           </div>
-          <div class="sub-contac-item">
-            <div class="address-widget">
-              <span class="address d-block text-uppercase text-muted fw-bold" style="font-size: 12px; letter-spacing: 1px;">Email</span>
-              <a href="mailto:textio@email.com" class="textp">textio@email.com</a>
+          <div class="flex items-center gap-[15px]">
+            <div>
+              <span class="block uppercase font-[var(--ff-syne)] text-[14px] font-bold text-[#ff6b00] mb-2">Email</span>
+              <a href="mailto:textio@email.com" class="font-[var(--ff-manrope)] text-[16px] font-medium leading-[120%] text-[#0f0e0e] dark:text-white hover:text-[#ff6b00]">
+                textio@email.com
+              </a>
             </div>
           </div>
-          <div class="sub-contac-item">
-            <div class="address-widget">
-              <span class="address d-block text-uppercase text-muted fw-bold" style="font-size: 12px; letter-spacing: 1px;">Phone</span>
-              <a href="tel:7045550127" class="textp">(704) 555-0127</a>
+          <div class="flex items-center gap-[15px]">
+            <div>
+              <span class="block uppercase font-[var(--ff-syne)] text-[14px] font-bold text-[#ff6b00] mb-2">Phone</span>
+              <a href="tel:7045550127" class="font-[var(--ff-manrope)] text-[16px] font-medium leading-[120%] text-[#0f0e0e] dark:text-white hover:text-[#ff6b00]">
+                (704) 555-0127
+              </a>
             </div>
           </div>
         </div>
 
         <!-- Social Icons -->
-        <ul class="social d-flex align-items-center gap-2 list-unstyled mt-4">
+        <ul class="flex items-center gap-2 list-none mt-4 p-0">
           <li>
-            <a href="#" target="_blank"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="#" target="_blank" class="w-[45px] h-[45px] bg-[#ff6b00] border border-[#ff6b00] rounded-full flex items-center justify-center text-white transition-all duration-400 hover:opacity-90">
+              <i class="fa-brands fa-facebook-f text-white"></i>
+            </a>
           </li>
           <li>
-            <a href="#" target="_blank"><i class="fa-brands fa-twitter"></i></a>
+            <a href="#" target="_blank" class="w-[45px] h-[45px] bg-[#ff6b00] border border-[#ff6b00] rounded-full flex items-center justify-center text-white transition-all duration-400 hover:opacity-90">
+              <i class="fa-brands fa-twitter text-white"></i>
+            </a>
           </li>
           <li>
-            <a href="#" target="_blank"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#" target="_blank" class="w-[45px] h-[45px] bg-[#ff6b00] border border-[#ff6b00] rounded-full flex items-center justify-center text-white transition-all duration-400 hover:opacity-90">
+              <i class="fa-brands fa-instagram text-white"></i>
+            </a>
           </li>
           <li>
-            <a href="#" target="_blank"><i class="fa-brands fa-dribbble"></i></a>
+            <a href="#" target="_blank" class="w-[45px] h-[45px] bg-[#ff6b00] border border-[#ff6b00] rounded-full flex items-center justify-center text-white transition-all duration-400 hover:opacity-90">
+              <i class="fa-brands fa-dribbble text-white"></i>
+            </a>
           </li>
         </ul>
 
         <!-- Admin Dashboard Shortcut -->
-        <div class="mt-4 pt-3 border-top">
+        <div class="mt-6 pt-4 border-t border-black/10 dark:border-white/10">
           <NuxtLink
             to="/admin"
-            class="btn btn-outline-warning btn-sm w-100 rounded-pill py-2 fw-bold d-flex align-items-center justify-content-center gap-2"
+            class="w-full rounded-full py-2 px-4 text-sm font-bold border border-[#f59e0b] text-[#f59e0b] hover:bg-[#f59e0b] hover:text-black flex items-center justify-center gap-2 transition-colors duration-200"
             @click="$emit('close')"
           >
             <i class="bi bi-shield-lock-fill"></i>
@@ -84,19 +103,3 @@ defineProps<{
 
 defineEmits(['close'])
 </script>
-
-<style scoped>
-.side-logo-img {
-  height: 28px;
-  width: auto;
-  max-width: 220px;
-  object-fit: contain;
-  display: block;
-  transition: transform 0.2s ease;
-}
-
-.side-logo-img:hover {
-  transform: scale(1.02);
-}
-</style>
-

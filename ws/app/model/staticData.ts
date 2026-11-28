@@ -24,13 +24,13 @@ import type {
  */
 export const siteMetaConfig: SiteMetaConfig = {
   siteUrl: 'https://portfolio.leanghonghav.site',
-  title: 'Leang Honghav | Lead Product Designer & Full-Stack UI Developer',
+  title: 'Leang Honghav | Full-Stack Web Developer',
   description:
-    'Portfolio of Leang Honghav, a Lead Product Designer & Full-Stack UI Developer with 15+ years of experience designing high-impact digital experiences, design systems, and modern web applications in Germany and worldwide.',
+    'Leang Honghav is a Full-Stack Web Developer from Cambodia specializing in building modern, scalable web applications using Laravel, Nuxt.js, Next.js, NestJS, Vue.js, and TypeScript.',
   keywords:
-    'Leang Honghav, Product Designer, UI/UX Designer, Frontend Developer, Design Systems, Nuxt 3, Vue 3, Figma, Full-Stack UI, Web Developer Germany, Interactive Prototypes, Enterprise SaaS',
+    'Leang Honghav, Leang Honghav Portfolio, Full-Stack Web Developer, Web Developer Cambodia, Cambodia Developer, Laravel Developer, Nuxt.js Developer, Next.js Developer, NestJS Developer, Vue.js Developer, TypeScript Developer, E-commerce Development, Loan Management System, Web Application Development, Software Engineer Cambodia',
   author: 'Leang Honghav',
-  ogImage: 'https://portfolio.leanghonghav.site/images/hero/hero-banner-art.png',
+  ogImage: '/images/og-portfolio.png',
   twitterHandle: '@leanghonghav'
 }
 
@@ -41,10 +41,10 @@ export const navItems: NavItem[] = [
   {
     label: 'Home',
     href: '/',
-    subMenu: [
-      { label: 'Home One', href: '/' },
-      { label: 'Home Two', href: '/#home-2' }
-    ]
+    // subMenu: [
+    //   { label: 'Home One', href: '/' },
+    //   { label: 'Home Two', href: '/#home-2' }
+    // ]
   },
   { label: 'About Me', href: '/#about' },
   { label: 'Portfolio', href: '/#portfolio' },
@@ -364,7 +364,7 @@ export const contactInfoData: ContactInfo = {
   categoryTag: 'Contact',
   title: 'Let’s connect',
   email: 'hello@henry.com',
-  phoneNumbers: '+1 234 567 890 | +1 234 567 890',
+  phoneNumbers: '+1 234 567 890',
   officeAddress: '2715 Ash Dr. San Joe, South Dakota 6548',
   formattedAddress: '2715 Ash Dr. San Joe, South<br class="d-none d-sm-inline" /> Dakota 6548',
   socialLinks: [
@@ -402,30 +402,30 @@ export const seoContentsData: SeoContent[] = [
   {
     id: 1,
     page: 'home',
-    title: 'Leang Honghav | Lead Product Designer & Full-Stack UI Developer',
+    title: 'Leang Honghav | Full-Stack Web Developer',
     description:
-      'Portfolio of Leang Honghav, a Lead Product Designer & Full-Stack UI Developer with 15+ years of experience designing high-impact digital experiences, design systems, and modern web applications in Germany and worldwide.',
+      'Leang Honghav is a Full-Stack Web Developer from Cambodia specializing in building modern, scalable web applications using Laravel, Nuxt.js, Next.js, NestJS, Vue.js, and TypeScript.',
     keywords:
-      'Leang Honghav, Product Designer, UI/UX Designer, Frontend Developer, Design Systems, Nuxt 3, Vue 3, Figma, Full-Stack UI, Web Developer Germany, Interactive Prototypes, Enterprise SaaS',
+      'Leang Honghav, Leang Honghav Portfolio, Full-Stack Web Developer, Web Developer Cambodia, Cambodia Developer, Laravel Developer, Nuxt.js Developer, Next.js Developer, NestJS Developer, Vue.js Developer, TypeScript Developer, E-commerce Development, Loan Management System, Web Application Development, Software Engineer Cambodia',
     author: 'Leang Honghav',
-    robots: 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1',
+    robots: 'index, follow',
     canonicalUrl: 'https://portfolio.leanghonghav.site',
-    ogTitle: 'Leang Honghav | Lead Product Designer & Full-Stack UI Developer',
+    ogTitle: 'Leang Honghav | Full-Stack Web Developer',
     ogDescription:
-      'Crafting high-impact digital experiences, scalable design systems, and modern web applications.',
-    ogImage: '/images/hero/profile.webp',
-    ogType: 'website',
+      'Explore the portfolio of Leang Honghav, a Full-Stack Web Developer building modern web applications, e-commerce platforms, and business management systems.',
+    ogImage: '/images/og-portfolio.png',
+    ogType: 'profile',
     twitterCard: 'summary_large_image',
-    twitterTitle: 'Leang Honghav | Lead Product Designer & Full-Stack UI Developer',
+    twitterTitle: 'Leang Honghav | Full-Stack Web Developer',
     twitterDescription:
-      'Crafting high-impact digital experiences, scalable design systems, and modern web applications.',
-    twitterImage: '/images/hero/profile.webp',
+      'Full-Stack Web Developer specializing in Laravel, Nuxt.js, Next.js, NestJS, and modern web technologies.',
+    twitterImage: '/images/og-portfolio.png',
     themeColor: '#0c0c0e',
     structuredData: {
       '@context': 'https://schema.org',
       '@type': 'Person',
       name: 'Leang Honghav',
-      jobTitle: 'Lead Product Designer & Full-Stack UI Developer',
+      jobTitle: 'Full-Stack Web Developer',
       url: 'https://portfolio.leanghonghav.site',
       sameAs: [
         'https://github.com/leanghonghav168',

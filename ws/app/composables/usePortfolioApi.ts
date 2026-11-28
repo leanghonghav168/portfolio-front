@@ -53,6 +53,23 @@ export interface ContactMessagePayload {
   message: string
 }
 
+export interface UploadImagePayload {
+  base64: string
+  fileName?: string
+  folder?: string
+}
+
+export interface UploadImageResponse {
+  success: boolean
+  fileName: string
+  originalName?: string
+  mimeType: string
+  extension: string
+  size: number
+  url: string
+  backendUrl: string
+}
+
 export function usePortfolioApi() {
   const config = useRuntimeConfig()
   const apiBase = config.public.apiBase || 'http://localhost:3001/api'
@@ -194,7 +211,16 @@ export function usePortfolioApi() {
   const updateAbout = async (data: Partial<AboutMe>) => {
     return $fetch(`${apiBase}/portfolio/about`, {
       method: 'PUT',
+      headers: getAuthHeaders(),
       body: data,
+    })
+  }
+
+  const uploadBase64Image = async (payload: UploadImagePayload): Promise<UploadImageResponse> => {
+    return $fetch<UploadImageResponse>(`${apiBase}/portfolio/upload`, {
+      method: 'POST',
+      headers: getAuthHeaders(),
+      body: payload,
     })
   }
 
@@ -431,6 +457,7 @@ export function usePortfolioApi() {
     deleteMessage,
     updateHero,
     updateAbout,
+    uploadBase64Image,
     saveProject,
     deleteProject,
     saveSkill,

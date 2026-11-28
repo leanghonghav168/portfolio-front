@@ -1,87 +1,27 @@
 <template>
-  <footer>
-    <div class="container">
-      <div class="footer-content d-flex justify-content-between align-items-center flex-wrap gap-3">
-        <NuxtLink to="/" class="footer-brand d-none d-md-inline-flex align-items-center" aria-label="Leang Honghav Home">
+  <footer class="bg-white dark:bg-[#09090b] border-t border-[#f1f2f4] dark:border-white/8 py-[30px] transition-all duration-300">
+    <div class="mx-auto w-full px-3 sm:max-w-[540px] md:max-w-[720px] lg:max-w-[960px] xl:max-w-[1140px] min-[1400px]:max-w-[1320px]">
+      <div class="flex justify-between items-center flex-wrap gap-3">
+        <NuxtLink to="/" class="hidden md:inline-flex items-center" aria-label="Leang Honghav Home">
           <img
             src="/images/logo.png"
             alt="Leang Honghav"
-            class="footer-logo-img footer-logo-light"
+            class="block dark:hidden h-[22px] w-auto max-w-[180px] object-contain"
           />
           <img
             src="/images/logo-white.png"
             alt="Leang Honghav"
-            class="footer-logo-img footer-logo-dark"
+            class="hidden dark:block h-[22px] w-auto max-w-[180px] object-contain"
           />
         </NuxtLink>
-        <p class="copy-right mx-auto mx-md-0 mb-0">
+        <p class="font-[var(--ff-manrope)] text-[14px] text-[#6b7280] dark:text-[#9ca3af] mx-auto md:mx-0 mb-0">
           © 2026
-          <NuxtLink to="/" class="text-decoration-none">Leang Honghav</NuxtLink>
+          <NuxtLink to="/" class="text-[#0f0e0e] dark:text-white font-semibold hover:text-[#e76f2b] dark:hover:text-[#feb83c] transition-colors">
+            Leang Honghav
+          </NuxtLink>
           - All rights reserved.
         </p>
       </div>
     </div>
   </footer>
 </template>
-
-<style scoped>
-footer {
-  background-color: #ffffff;
-  border-top: 1px solid #f1f2f4;
-  padding: 30px 0;
-  transition: all 0.3s ease;
-}
-
-.footer-logo-img {
-  height: 22px;
-  width: auto;
-  max-width: 180px;
-  object-fit: contain;
-  display: block;
-}
-
-.footer-logo-dark {
-  display: none !important;
-}
-
-.footer-logo-light {
-  display: block !important;
-}
-
-:global(.dark) .footer-logo-dark {
-  display: block !important;
-}
-
-:global(.dark) .footer-logo-light {
-  display: none !important;
-}
-
-.copy-right {
-  font-family: var(--ff-manrope), sans-serif;
-  font-size: 14px;
-  color: #6b7280;
-}
-
-.copy-right a {
-  color: #0f0e0e;
-  font-weight: 600;
-}
-
-:global(.dark) footer {
-  background-color: #09090b;
-  border-top-color: rgba(255, 255, 255, 0.08);
-}
-
-:global(.dark) .footer-content h4 {
-  color: #ffffff;
-}
-
-:global(.dark) .copy-right {
-  color: #9ca3af;
-}
-
-:global(.dark) .copy-right a {
-  color: #ffffff;
-}
-</style>
-

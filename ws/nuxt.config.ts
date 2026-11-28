@@ -1,8 +1,25 @@
+import { realpathSync } from 'node:fs'
+import { createRequire } from 'node:module'
+import { fileURLToPath } from 'node:url'
+
+const nuxtUiRealPath = realpathSync(
+  fileURLToPath(new URL('./node_modules/@nuxt/ui/package.json', import.meta.url))
+)
+const nuxtUiRequire = createRequire(nuxtUiRealPath)
+const tailwindEntryCss = nuxtUiRequire.resolve('tailwindcss/index.css')
+
 // https://nuxt.com/docs/api/configuration/nuxt-config
 export default defineNuxtConfig({
   compatibilityDate: '2025-07-15',
   devtools: { enabled: true },
   modules: ['@nuxt/ui'],
+  vite: {
+    resolve: {
+      alias: [
+        { find: /^tailwindcss$/, replacement: tailwindEntryCss }
+      ]
+    }
+  },
   colorMode: {
     preference: 'light',
     fallback: 'light',

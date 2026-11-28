@@ -10,9 +10,12 @@ import {
   ParseIntPipe,
   HttpCode,
   HttpStatus,
+  Res,
 } from '@nestjs/common';
+import type { Response } from 'express';
 import { PortfolioService } from './portfolio.service.js';
 import { CreateContactMessageDto } from './dto/create-contact-message.dto.js';
+import { UploadImageDto } from './dto/upload-image.dto.js';
 import {
   HeroProfileEntity,
   AboutMeEntity,
@@ -245,5 +248,52 @@ export class PortfolioController {
   @Delete('messages/:id')
   deleteMessage(@Param('id', ParseIntPipe) id: number) {
     return this.portfolioService.deleteMessage(id);
+  }
+
+  // ========================
+  // IMAGE UPLOAD (BASE64)
+  // ========================
+  /**
+   * Accepts a base64 encoded image file, validates & persists it, and returns its URLs.
+   * POST /api/portfolio/upload
+   */
+  @Post('upload')
+  @HttpCode(HttpStatus.OK)
+  uploadImage(@Body() dto: UploadImageDto) {
+    return this.portfolioService.uploadBase64Image(dto);
+  }
+
+  /**
+   * Alias endpoint for uploading base64 image files
+   * POST /api/portfolio/upload-image
+   */
+  @Post('upload-image')
+  @HttpCode(HttpStatus.OK)
+  uploadImageAlias(@Body() dto: UploadImageDto) {
+    return this.portfolioService.uploadBase64Image(dto);
+  }
+
+  /**
+   * Serve uploaded image file directly from root uploads folder
+   * GET /api/portfolio/uploads/:fileName
+   */
+  @Get('uploads/:fileName')
+  serveUpload(@Param('fileName') fileName: string, @Res() res: Response) {
+    const filePath = this.portfolioService.getUploadedFilePath(fileName);
+    return res.sendFile(filePath);
+  }
+
+  /**
+   * Serve uploaded image file from a subfolder
+   * GET /api/portfolio/uploads/:folder/:fileName
+   */
+  @Get('uploads/:folder/:fileName')
+  serveFolderUpload(
+    @Param('folder') folder: string,
+    @Param('fileName') fileName: string,
+    @Res() res: Response,
+  ) {
+    const filePath = this.portfolioService.getUploadedFilePath(fileName, folder);
+    return res.sendFile(filePath);
   }
 }

@@ -1,49 +1,52 @@
 <template>
-  <div class="admin-services-view">
+  <div>
     <!-- Header -->
-    <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-4">
+    <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
       <div>
-        <h1 class="page-headline mb-1">Special Services</h1>
-        <p class="text-muted mb-0 fs-7">Manage the tailored service offerings and iconography shown on your homepage.</p>
+        <h1 class="font-[var(--ff-syne)] font-extrabold text-[1.8rem] mb-1">Special Services</h1>
+        <p class="text-[#6b7280] dark:text-[#9ca3af] mb-0 text-[0.85rem]">Manage the tailored service offerings and iconography shown on your homepage.</p>
       </div>
 
-      <button type="button" class="btn-primary-admin" @click="openAddServiceModal">
+      <button
+        type="button"
+        class="bg-gradient-to-br from-[#e76f2b] to-[#f39c12] text-white font-bold text-[0.875rem] px-5 py-2.5 rounded-[10px] inline-flex items-center gap-2 border-0 cursor-pointer hover:opacity-95"
+        @click="openAddServiceModal"
+      >
         <i class="bi bi-plus-circle"></i>
         <span>Add New Service</span>
       </button>
     </div>
 
     <!-- Services Grid -->
-    <div class="row g-4">
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
       <div
         v-for="service in servicesList"
         :key="service.id"
-        class="col-lg-4 col-md-6 col-12"
       >
-        <div class="service-admin-card p-4 rounded-4 h-100 d-flex flex-column justify-content-between">
+        <div class="bg-white dark:bg-[#121217] border border-[#e5e7eb] dark:border-[#22222a] transition-all duration-200 hover:border-[#e76f2b] hover:-translate-y-0.5 p-6 rounded-2xl h-full flex flex-col justify-between">
           <div>
-            <div class="service-icon-box mb-3 d-inline-flex p-3 rounded-3">
-              <i v-if="service.iconType === 'yinyang'" class="bi bi-yin-yang fs-4"></i>
-              <i v-else-if="service.iconType === 'layout'" class="bi bi-grid-1x2 fs-4"></i>
-              <i v-else-if="service.iconType === 'layers'" class="bi bi-stack fs-4"></i>
-              <i v-else class="bi bi-lightning-charge fs-4"></i>
+            <div class="bg-[#e76f2b]/12 text-[#e76f2b] mb-4 inline-flex p-3 rounded-xl">
+              <i v-if="service.iconType === 'yinyang'" class="bi bi-yin-yang text-2xl"></i>
+              <i v-else-if="service.iconType === 'layout'" class="bi bi-grid-1x2 text-2xl"></i>
+              <i v-else-if="service.iconType === 'layers'" class="bi bi-stack text-2xl"></i>
+              <i v-else class="bi bi-lightning-charge text-2xl"></i>
             </div>
 
-            <h3 class="service-title mb-2">{{ service.title }}</h3>
-            <p class="service-desc text-muted fs-7 mb-0">{{ service.description }}</p>
+            <h3 class="font-[var(--ff-syne)] font-extrabold text-[1.25rem] mb-2">{{ service.title }}</h3>
+            <p class="text-[#6b7280] dark:text-[#9ca3af] text-[0.85rem] mb-0">{{ service.description }}</p>
           </div>
 
-          <div class="d-flex align-items-center justify-content-end gap-2 pt-3 border-top mt-4">
+          <div class="flex items-center justify-end gap-2 pt-4 border-t border-[#e5e7eb] dark:border-[#22222a] mt-6">
             <button
               type="button"
-              class="btn btn-sm btn-outline-primary rounded-pill px-3"
+              class="border border-blue-500 text-blue-600 dark:text-blue-400 hover:bg-blue-600 hover:text-white rounded-full px-3 py-1 text-xs font-semibold bg-transparent cursor-pointer transition-colors"
               @click="openEditServiceModal(service)"
             >
-              <i class="bi bi-pencil me-1"></i> Edit
+              <i class="bi bi-pencil mr-1"></i> Edit
             </button>
             <button
               type="button"
-              class="btn btn-sm btn-outline-danger rounded-circle p-1 px-2"
+              class="border border-red-500 text-red-600 dark:text-red-400 hover:bg-red-600 hover:text-white rounded-full py-1 px-2.5 text-xs bg-transparent cursor-pointer transition-colors"
               @click="confirmDeleteService(service.id)"
             >
               <i class="bi bi-trash"></i>
@@ -56,33 +59,42 @@
     <!-- Service Modal -->
     <div
       v-if="isModalOpen"
-      class="modal-backdrop-custom position-fixed top-0 start-0 w-100 h-100 d-flex align-items-center justify-content-center z-50 p-3"
+      class="fixed inset-0 bg-black/65 backdrop-blur-xs flex items-center justify-center z-50 p-4"
       @click.self="isModalOpen = false"
     >
-      <div class="modal-card-custom p-4 p-md-5 rounded-4 shadow-lg w-100 position-relative" style="max-width: 520px;">
+      <div class="bg-white dark:bg-[#141419] border border-[#e5e7eb] dark:border-[#262630] dark:text-[#f1f1f5] p-6 md:p-10 rounded-2xl shadow-xl w-full relative max-w-[520px]">
         <button
           type="button"
-          class="btn-close-modal position-absolute top-3 end-3"
+          class="bg-transparent border-0 text-xl text-[#9ca3af] hover:text-[#111827] dark:hover:text-white cursor-pointer absolute top-4 right-4"
           aria-label="Close"
           @click="isModalOpen = false"
         >
           <i class="bi bi-x-lg"></i>
         </button>
 
-        <h3 class="modal-headline mb-4">
+        <h3 class="font-[var(--ff-syne)] font-extrabold text-xl mb-6">
           {{ editingService.id ? 'Edit Service' : 'Add New Service' }}
         </h3>
 
         <form @submit.prevent="handleSaveService">
-          <div class="d-flex flex-column gap-3">
+          <div class="flex flex-col gap-4">
             <div>
-              <label class="form-label fw-bold fs-7">Service Title *</label>
-              <input v-model="editingService.title" type="text" class="form-control" placeholder="e.g. Website Design" required />
+              <label class="block font-bold text-[0.85rem] text-[#111827] dark:text-[#f9fafb] mb-1.5">Service Title *</label>
+              <input
+                v-model="editingService.title"
+                type="text"
+                class="w-full rounded-[5px] bg-white text-black border-[1.5px] border-[#d1d5db] font-medium text-sm px-3.5 py-2.5 placeholder:text-slate-500 focus:border-[#e76f2b] focus:outline-none focus:ring-[3px] focus:ring-[#e76f2b]/25"
+                placeholder="e.g. Website Design"
+                required
+              />
             </div>
 
             <div>
-              <label class="form-label fw-bold fs-7">Icon Style</label>
-              <select v-model="editingService.iconType" class="form-select">
+              <label class="block font-bold text-[0.85rem] text-[#111827] dark:text-[#f9fafb] mb-1.5">Icon Style</label>
+              <select
+                v-model="editingService.iconType"
+                class="w-full rounded-[5px] bg-white text-black border-[1.5px] border-[#d1d5db] font-medium text-sm px-3.5 py-2.5 focus:border-[#e76f2b] focus:outline-none focus:ring-[3px] focus:ring-[#e76f2b]/25"
+              >
                 <option value="layout">Layout / Bounding Box</option>
                 <option value="yinyang">Yin-Yang / Brand Harmony</option>
                 <option value="layers">Layers / Application Stack</option>
@@ -91,16 +103,29 @@
             </div>
 
             <div>
-              <label class="form-label fw-bold fs-7">Description</label>
-              <textarea v-model="editingService.description" rows="3" class="form-control" required></textarea>
+              <label class="block font-bold text-[0.85rem] text-[#111827] dark:text-[#f9fafb] mb-1.5">Description</label>
+              <textarea
+                v-model="editingService.description"
+                rows="3"
+                class="w-full rounded-[5px] bg-white text-black border-[1.5px] border-[#d1d5db] font-medium text-sm px-3.5 py-2.5 focus:border-[#e76f2b] focus:outline-none focus:ring-[3px] focus:ring-[#e76f2b]/25"
+                required
+              ></textarea>
             </div>
           </div>
 
-          <div class="d-flex align-items-center justify-content-end gap-3 mt-4 pt-3 border-top">
-            <button type="button" class="btn btn-secondary rounded-pill px-4" @click="isModalOpen = false">
+          <div class="flex items-center justify-end gap-3 mt-6 pt-4 border-t border-[#e5e7eb] dark:border-[#262630]">
+            <button
+              type="button"
+              class="bg-[#6b7280] text-white hover:bg-[#4b5563] border-0 rounded-full px-5 py-2 text-sm font-semibold cursor-pointer transition-colors"
+              @click="isModalOpen = false"
+            >
               Cancel
             </button>
-            <button type="submit" class="btn-primary-admin" :disabled="isSaving">
+            <button
+              type="submit"
+              class="bg-gradient-to-br from-[#e76f2b] to-[#f39c12] text-white font-bold text-[0.875rem] px-5 py-2.5 rounded-[10px] inline-flex items-center gap-2 border-0 cursor-pointer disabled:opacity-60"
+              :disabled="isSaving"
+            >
               <span>{{ isSaving ? 'Saving...' : 'Save Service' }}</span>
             </button>
           </div>
@@ -155,7 +180,7 @@ const handleSaveService = async () => {
     await saveService(editingService.value)
     isModalOpen.value = false
     await refresh()
-  } catch (err) {
+  } catch {
     if (portfolioData.value) {
       if (editingService.value.id) {
         const idx = portfolioData.value.services.findIndex(s => s.id === editingService.value.id)
@@ -183,122 +208,3 @@ const confirmDeleteService = async (id: number) => {
   }
 }
 </script>
-
-<style scoped>
-.page-headline {
-  font-family: var(--ff-syne), 'Syne', sans-serif;
-  font-weight: 800;
-  font-size: 1.8rem;
-}
-
-.service-admin-card {
-  background-color: #ffffff;
-  border: 1px solid #e5e7eb;
-  transition: transform 0.2s ease, border-color 0.2s ease;
-}
-
-:global(.dark) .service-admin-card {
-  background-color: #121217;
-  border-color: #22222a;
-}
-
-.service-admin-card:hover {
-  border-color: #e76f2b;
-  transform: translateY(-2px);
-}
-
-.service-icon-box {
-  background-color: rgba(231, 111, 43, 0.12);
-  color: #e76f2b;
-}
-
-.service-title {
-  font-family: var(--ff-syne), 'Syne', sans-serif;
-  font-weight: 800;
-  font-size: 1.25rem;
-}
-
-.btn-primary-admin {
-  background: linear-gradient(135deg, #e76f2b 0%, #f39c12 100%);
-  color: #ffffff;
-  font-weight: 700;
-  font-size: 0.875rem;
-  padding: 10px 20px;
-  border-radius: 10px;
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  border: none;
-  cursor: pointer;
-}
-
-.modal-backdrop-custom {
-  background-color: rgba(0, 0, 0, 0.65);
-  backdrop-filter: blur(4px);
-}
-
-.modal-card-custom {
-  background-color: #ffffff;
-  border: 1px solid #e5e7eb;
-}
-
-:global(.dark) .modal-card-custom {
-  background-color: #141419;
-  border-color: #262630;
-  color: #f1f1f5;
-}
-
-.btn-close-modal {
-  background: none;
-  border: none;
-  font-size: 1.25rem;
-  color: #9ca3af;
-  cursor: pointer;
-}
-
-.fs-7 { font-size: 0.85rem; }
-
-/* All forms: black text and white background */
-.form-control,
-.form-select,
-input,
-textarea,
-select {
-  background-color: #ffffff !important;
-  color: #000000 !important;
-  border: 1.5px solid #d1d5db !important;
-  font-weight: 500 !important;
-}
-
-.form-control::placeholder,
-input::placeholder,
-textarea::placeholder {
-  color: #64748b !important;
-  opacity: 1 !important;
-}
-
-.form-control:focus,
-.form-select:focus,
-input:focus,
-textarea:focus,
-select:focus {
-  background-color: #ffffff !important;
-  color: #000000 !important;
-  border-color: #e76f2b !important;
-  box-shadow: 0 0 0 3px rgba(231, 111, 43, 0.25) !important;
-}
-
-select option {
-  background-color: #ffffff !important;
-  color: #000000 !important;
-}
-
-.form-label {
-  color: #111827;
-  font-weight: 700;
-}
-
-:global(.dark) .form-label {
-  color: #f9fafb !important;
-}
-</style>
