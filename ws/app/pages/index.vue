@@ -23,13 +23,7 @@ import ServiceSection from '~/components/home/ServiceSection.vue';
 import SkillsSection from '~/components/home/SkillsSection.vue';
 
 import { usePortfolioApi } from '~/composables/usePortfolioApi';
-import {
-  siteMetaConfig,
-  heroProfileData,
-  aboutMeData,
-  contactInfoData,
-  projectsData
-} from '~/model'
+import { siteMetaConfig } from '~/model'
 
 const { fetchPortfolioBundle, fetchSeoByPage } = usePortfolioApi()
 const { data: portfolioData } = await fetchPortfolioBundle()
@@ -139,10 +133,11 @@ const toAbsoluteUrl = (pathOrUrl?: string) => {
     : `${siteUrl}${pathOrUrl.startsWith('/') ? '' : '/'}${pathOrUrl}`
 }
 
-const profile = portfolioData.value?.profile || heroProfileData
-const about = portfolioData.value?.about || aboutMeData
-const contact = portfolioData.value?.contact || contactInfoData
-const projects = portfolioData.value?.projects || projectsData
+const profile = portfolioData.value?.profile ?? null
+const about = portfolioData.value?.about ?? null
+const contact = portfolioData.value?.contact ?? null
+const projects = portfolioData.value?.projects ?? []
+const profileFullName = `${profile?.firstName || ''}${profile?.lastName || ''}`.trim()
 
 const structuredData = {
   '@context': 'https://schema.org',
@@ -150,20 +145,20 @@ const structuredData = {
     {
       '@type': 'Person',
       '@id': `${siteUrl}/#person`,
-      name: `${profile.firstName}${profile.lastName}`.trim() || resolvedAuthor,
-      givenName: profile.firstName.trim(),
-      familyName: profile.lastName.trim(),
-      jobTitle: profile.role || 'Full-Stack Web Developer',
-      description: about.bioText || resolvedDescription,
+      name: profileFullName || resolvedAuthor,
+      ...(profile?.firstName ? { givenName: profile.firstName.trim() } : {}),
+      ...(profile?.lastName ? { familyName: profile.lastName.trim() } : {}),
+      jobTitle: profile?.role || 'Full-Stack Web Developer',
+      description: about?.bioText || resolvedDescription,
       url: siteUrl,
-      image: toAbsoluteUrl(profile.portraitImg),
-      email: `mailto:${contact.email}`,
+      ...(profile?.portraitImg ? { image: toAbsoluteUrl(profile.portraitImg) } : {}),
+      ...(contact?.email ? { email: `mailto:${contact.email}` } : {}),
       nationality: 'Cambodian',
       address: {
         '@type': 'PostalAddress',
         addressCountry: 'Cambodia'
       },
-      sameAs: profile.socialLinks.map((s) => s.url),
+      sameAs: (profile?.socialLinks || []).map((s) => s.url),
       knowsAbout: [
         'Full-Stack Web Developer',
         'Laravel',

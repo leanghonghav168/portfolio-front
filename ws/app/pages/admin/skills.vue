@@ -17,8 +17,25 @@
       </button>
     </div>
 
-    <!-- Skills Grid -->
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 lg:gap-6">
+    <!-- Empty State / Skills Grid -->
+    <div
+      v-if="skillsList.length === 0"
+      class="bg-white dark:bg-[#121217] border border-dashed border-[#d1d5db] dark:border-[#2a2a36] p-12 rounded-2xl text-center text-[#6b7280] dark:text-[#9ca3af]"
+    >
+      <i class="bi bi-cpu text-4xl text-[#e76f2b] block mb-3"></i>
+      <h3 class="font-[var(--ff-syne)] font-bold text-xl text-[#111827] dark:text-white mb-1">No Skills Added Yet</h3>
+      <p class="text-[0.85rem] mb-5">Add your technical skills, tools, and proficiency levels to display them on your portfolio.</p>
+      <button
+        type="button"
+        class="bg-gradient-to-br from-[#e76f2b] to-[#f39c12] text-white font-bold text-[0.875rem] px-5 py-2.5 rounded-[10px] inline-flex items-center gap-2 border-0 cursor-pointer hover:opacity-95"
+        @click="openAddSkillModal"
+      >
+        <i class="bi bi-plus-circle"></i>
+        <span>Add First Skill</span>
+      </button>
+    </div>
+
+    <div v-else class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 lg:gap-6">
       <div
         v-for="skill in skillsList"
         :key="skill.name + skill.id"
@@ -26,7 +43,8 @@
         <div class="bg-white dark:bg-[#121217] border border-[#e5e7eb] dark:border-[#22222a] transition-all duration-200 hover:border-[#e76f2b] hover:-translate-y-0.5 p-6 rounded-2xl text-center flex flex-col justify-between h-full">
           <div>
             <div class="w-16 h-16 rounded-full bg-[#f3f4f6] dark:bg-[#1c1c24] flex items-center justify-center p-3 mx-auto mb-4">
-              <img :src="skill.img" :alt="skill.name" class="max-w-full max-h-full object-contain" />
+              <img v-if="skill.img" :src="skill.img" :alt="skill.name" class="max-w-full max-h-full object-contain" />
+              <i v-else class="bi bi-code-slash text-xl text-[#9ca3af]"></i>
             </div>
 
             <h3 class="font-[var(--ff-syne)] font-extrabold text-[1.15rem] mb-1">{{ skill.name }}</h3>
@@ -171,9 +189,9 @@ const isSaving = ref(false)
 
 const editingSkill = ref<Partial<Skill>>({
   name: '',
-  percent: '85%',
-  img: '/images/skills/html.png',
-  category: 'Frontend',
+  percent: '',
+  img: '',
+  category: '',
 })
 
 const skillsList = computed(() => {
@@ -189,9 +207,9 @@ const skillsList = computed(() => {
 const openAddSkillModal = () => {
   editingSkill.value = {
     name: '',
-    percent: '85%',
-    img: '/images/skills/html.png',
-    category: 'Frontend',
+    percent: '',
+    img: '',
+    category: '',
   }
   isModalOpen.value = true
 }

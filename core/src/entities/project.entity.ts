@@ -29,7 +29,7 @@ export class ProjectEntity {
   @Column({ type: 'jsonb', default: () => "'[]'" })
   techStack: string[];
 
-  @Column({ type: 'varchar', length: 500 })
+  @Column({ type: 'varchar', length: 500, default: '' })
   img: string;
 
   @Column({ type: 'text', nullable: true })

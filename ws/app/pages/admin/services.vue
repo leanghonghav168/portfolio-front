@@ -17,8 +17,25 @@
       </button>
     </div>
 
-    <!-- Services Grid -->
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+    <!-- Empty State / Services Grid -->
+    <div
+      v-if="servicesList.length === 0"
+      class="bg-white dark:bg-[#121217] border border-dashed border-[#d1d5db] dark:border-[#2a2a36] p-12 rounded-2xl text-center text-[#6b7280] dark:text-[#9ca3af]"
+    >
+      <i class="bi bi-layers text-4xl text-[#e76f2b] block mb-3"></i>
+      <h3 class="font-[var(--ff-syne)] font-bold text-xl text-[#111827] dark:text-white mb-1">No Services Added Yet</h3>
+      <p class="text-[0.85rem] mb-5">Create services to highlight the capabilities you offer to clients.</p>
+      <button
+        type="button"
+        class="bg-gradient-to-br from-[#e76f2b] to-[#f39c12] text-white font-bold text-[0.875rem] px-5 py-2.5 rounded-[10px] inline-flex items-center gap-2 border-0 cursor-pointer hover:opacity-95"
+        @click="openAddServiceModal"
+      >
+        <i class="bi bi-plus-circle"></i>
+        <span>Add First Service</span>
+      </button>
+    </div>
+
+    <div v-else class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
       <div
         v-for="service in servicesList"
         :key="service.id"
@@ -163,7 +180,7 @@ const servicesList = computed(() => {
 const openAddServiceModal = () => {
   editingService.value = {
     title: '',
-    description: 'We craft high-performance websites and intuitive UI kits that scale with your brand.',
+    description: '',
     iconType: 'layout',
   }
   isModalOpen.value = true

@@ -850,12 +850,12 @@ const editingSeo = ref<Partial<SeoContent>>({
   title: '',
   description: '',
   keywords: '',
-  author: 'Leang Honghav',
+  author: '',
   robots: 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1',
   canonicalUrl: '',
   ogTitle: '',
   ogDescription: '',
-  ogImage: '/images/hero/profile.webp',
+  ogImage: '',
   ogType: 'website',
   twitterCard: 'summary_large_image',
   twitterTitle: '',
@@ -968,12 +968,12 @@ const openAddModal = () => {
     title: '',
     description: '',
     keywords: '',
-    author: 'Leang Honghav',
+    author: '',
     robots: 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1',
     canonicalUrl: '',
     ogTitle: '',
     ogDescription: '',
-    ogImage: '/images/hero/profile.webp',
+    ogImage: '',
     ogType: 'website',
     twitterCard: 'summary_large_image',
     twitterTitle: '',
@@ -1024,15 +1024,10 @@ const applyPersonPreset = () => {
   const preset = {
     '@context': 'https://schema.org',
     '@type': 'Person',
-    name: 'Leang Honghav',
-    jobTitle: 'Lead Product Designer & Full-Stack UI Developer',
-    url: 'https://portfolio.leanghonghav.site',
-    sameAs: [
-      'https://github.com/leanghonghav168',
-      'https://linkedin.com',
-      'https://dribbble.com',
-      'https://behance.net',
-    ],
+    name: editingSeo.value.author || '',
+    jobTitle: '',
+    url: editingSeo.value.canonicalUrl || '',
+    sameAs: [],
   }
   jsonLdInput.value = JSON.stringify(preset, null, 2)
 }
@@ -1041,9 +1036,9 @@ const applyWebSitePreset = () => {
   const preset = {
     '@context': 'https://schema.org',
     '@type': 'WebSite',
-    name: 'Leang Honghav Portfolio',
-    url: 'https://portfolio.leanghonghav.site',
-    description: editingSeo.value.description || 'Lead Product Designer Portfolio',
+    name: editingSeo.value.title || '',
+    url: editingSeo.value.canonicalUrl || '',
+    description: editingSeo.value.description || '',
   }
   jsonLdInput.value = JSON.stringify(preset, null, 2)
 }

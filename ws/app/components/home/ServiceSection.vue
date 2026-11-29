@@ -8,8 +8,20 @@
         </h2>
       </div>
 
+      <!-- Empty State -->
+      <div
+        v-if="services.length === 0"
+        class="border border-dashed border-white/15 bg-[#0d0d0e] rounded-[24px] py-12 px-6 text-center"
+      >
+        <i class="bi bi-layers text-4xl text-[#f3c442] block mb-3"></i>
+        <h3 class="font-[var(--ff-syne)] text-[22px] font-bold text-white! mb-2">No Services Listed Yet</h3>
+        <p class="font-[var(--ff-manrope)] text-[15px] text-white/70 max-w-[440px] mx-auto mb-0">
+          Services added in your Admin CMS will be displayed here.
+        </p>
+      </div>
+
       <!-- Service Cards Grid -->
-      <div class="grid grid-cols-1 md:grid-cols-2 min-[992px]:grid-cols-3 gap-6 justify-center">
+      <div v-else class="grid grid-cols-1 md:grid-cols-2 min-[992px]:grid-cols-3 gap-6 justify-center">
         <div
           v-for="(service, index) in services"
           :key="index"
@@ -85,7 +97,6 @@
 </template>
 
 <script setup lang="ts">
-import { servicesData } from '~/model'
 import type { Service } from '~/model'
 
 withDefaults(
@@ -93,7 +104,7 @@ withDefaults(
     services?: Service[]
   }>(),
   {
-    services: () => servicesData
+    services: () => []
   }
 )
 </script>

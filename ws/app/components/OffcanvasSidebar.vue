@@ -29,56 +29,8 @@
           />
         </NuxtLink>
         <p class="text-[14px] mb-10 text-[#0f0e0e] dark:text-white leading-[162%]">
-          Discover the personal portfolio of Leang Honghav, Lead Product Designer &amp; Full-Stack UI Developer. Showcasing design systems, web applications, and modern UI/UX solutions.
+          Manage your portfolio content, projects, SEO metadata, and client inquiries from the Admin Command Center.
         </p>
-        <div class="grid gap-6 mb-10">
-          <div class="flex items-center gap-[15px]">
-            <div>
-              <span class="block uppercase font-[var(--ff-syne)] text-[14px] font-bold text-[#ff6b00] mb-2">Address</span>
-              <span class="font-[var(--ff-manrope)] text-[16px] font-medium leading-[120%] text-[#0f0e0e] dark:text-white">Victoria Street, London</span>
-            </div>
-          </div>
-          <div class="flex items-center gap-[15px]">
-            <div>
-              <span class="block uppercase font-[var(--ff-syne)] text-[14px] font-bold text-[#ff6b00] mb-2">Email</span>
-              <a href="mailto:textio@email.com" class="font-[var(--ff-manrope)] text-[16px] font-medium leading-[120%] text-[#0f0e0e] dark:text-white hover:text-[#ff6b00]">
-                textio@email.com
-              </a>
-            </div>
-          </div>
-          <div class="flex items-center gap-[15px]">
-            <div>
-              <span class="block uppercase font-[var(--ff-syne)] text-[14px] font-bold text-[#ff6b00] mb-2">Phone</span>
-              <a href="tel:7045550127" class="font-[var(--ff-manrope)] text-[16px] font-medium leading-[120%] text-[#0f0e0e] dark:text-white hover:text-[#ff6b00]">
-                (704) 555-0127
-              </a>
-            </div>
-          </div>
-        </div>
-
-        <!-- Social Icons -->
-        <ul class="flex items-center gap-2 list-none mt-4 p-0">
-          <li>
-            <a href="#" target="_blank" class="w-[45px] h-[45px] bg-[#ff6b00] border border-[#ff6b00] rounded-full flex items-center justify-center text-white transition-all duration-400 hover:opacity-90">
-              <i class="fa-brands fa-facebook-f text-white"></i>
-            </a>
-          </li>
-          <li>
-            <a href="#" target="_blank" class="w-[45px] h-[45px] bg-[#ff6b00] border border-[#ff6b00] rounded-full flex items-center justify-center text-white transition-all duration-400 hover:opacity-90">
-              <i class="fa-brands fa-twitter text-white"></i>
-            </a>
-          </li>
-          <li>
-            <a href="#" target="_blank" class="w-[45px] h-[45px] bg-[#ff6b00] border border-[#ff6b00] rounded-full flex items-center justify-center text-white transition-all duration-400 hover:opacity-90">
-              <i class="fa-brands fa-instagram text-white"></i>
-            </a>
-          </li>
-          <li>
-            <a href="#" target="_blank" class="w-[45px] h-[45px] bg-[#ff6b00] border border-[#ff6b00] rounded-full flex items-center justify-center text-white transition-all duration-400 hover:opacity-90">
-              <i class="fa-brands fa-dribbble text-white"></i>
-            </a>
-          </li>
-        </ul>
 
         <!-- Admin Dashboard Shortcut -->
         <div class="mt-6 pt-4 border-t border-black/10 dark:border-white/10">

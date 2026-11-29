@@ -258,6 +258,7 @@ const navLinks = [
   { label: 'Services', path: '/admin/services', icon: 'bi bi-layers-fill' },
   { label: 'Experience & Edu', path: '/admin/experience', icon: 'bi bi-mortarboard-fill' },
   { label: 'SEO & Metadata', path: '/admin/seo', icon: 'bi bi-globe-americas' },
+  { label: 'Contact Us', path: '/admin/contact', icon: 'bi bi-telephone-fill' },
   { label: 'Messages Inbox', path: '/admin/messages', icon: 'bi bi-envelope-fill' },
 ]
 

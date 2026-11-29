@@ -8,6 +8,13 @@
       </div>
 
       <div class="flex items-center gap-2">
+        <NuxtLink
+          to="/admin/contact"
+          class="border border-[#e76f2b] text-[#e76f2b] hover:bg-[#e76f2b] hover:text-white rounded-full px-3.5 py-1.5 text-[0.85rem] font-semibold no-underline transition-colors inline-flex items-center gap-1.5"
+        >
+          <i class="bi bi-telephone-fill"></i>
+          <span>Manage Contact Info</span>
+        </NuxtLink>
         <button
           type="button"
           class="border border-[#d1d5db] dark:border-[#374151] text-[#4b5563] dark:text-[#d1d5db] hover:bg-[#f3f4f6] dark:hover:bg-[#1f2937] rounded-full px-3.5 py-1.5 text-[0.85rem] font-semibold bg-transparent cursor-pointer transition-colors"

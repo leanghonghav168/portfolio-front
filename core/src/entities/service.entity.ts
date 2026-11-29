@@ -8,7 +8,7 @@ export class ServiceEntity {
   @Column({ type: 'varchar', length: 255 })
   title: string;
 
-  @Column({ type: 'text' })
+  @Column({ type: 'text', default: '' })
   description: string;
 
   @Column({ type: 'varchar', length: 50, default: 'layout' })

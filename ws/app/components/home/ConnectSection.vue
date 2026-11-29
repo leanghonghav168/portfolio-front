@@ -6,21 +6,22 @@
         <div class="col-span-1 min-[992px]:col-span-5 mb-12 min-[992px]:mb-0 min-[992px]:pr-6">
           <!-- Small Category Tag -->
           <span class="font-[var(--ff-manrope)] text-[15px] font-bold text-[#e76f2b] tracking-[0.02em] inline-block mb-2">
-            Contact
+            {{ contact?.categoryTag || 'Contact' }}
           </span>
 
           <!-- Big Title with Amber Circle Accent Behind 'L' -->
           <div class="inline-block min-h-[120px] relative mb-12">
             <span class="absolute -top-[4px] -left-[8px] w-[68px] h-[68px] rounded-full bg-[#feb83c] z-1" aria-hidden="true"></span>
             <h2 class="font-[var(--ff-syne)] text-[clamp(2.75rem,5vw,3.8rem)] font-extrabold leading-[1.05] text-[#0f0e0e] dark:text-white tracking-[-0.02em] relative z-2 mb-0">
-              Let’s<br />connect
+              <template v-if="contact?.title && contact.title !== 'Connect'">{{ contact.title }}</template>
+              <template v-else>Let’s<br />connect</template>
             </h2>
           </div>
 
           <!-- Contact Information List -->
-          <div class="flex flex-col">
+          <div v-if="hasContactDetails" class="flex flex-col">
             <!-- Email -->
-            <div class="flex items-start gap-4 border-b border-[#e7e8eb] dark:border-white/8 pb-[22px] mb-[22px] transition-colors duration-300">
+            <div v-if="contact?.email" class="flex items-start gap-4 border-b border-[#e7e8eb] dark:border-white/8 pb-[22px] mb-[22px] transition-colors duration-300">
               <div class="text-[22px] text-[#0f0e0e] dark:text-white leading-[1.2] shrink-0 mt-[2px]">
                 <i class="bi bi-envelope"></i>
               </div>
@@ -36,7 +37,7 @@
             </div>
 
             <!-- Phone -->
-            <div class="flex items-start gap-4 border-b border-[#e7e8eb] dark:border-white/8 pb-[22px] mb-[22px] transition-colors duration-300">
+            <div v-if="contact?.phoneNumbers" class="flex items-start gap-4 border-b border-[#e7e8eb] dark:border-white/8 pb-[22px] mb-[22px] transition-colors duration-300">
               <div class="text-[22px] text-[#0f0e0e] dark:text-white leading-[1.2] shrink-0 mt-[2px]">
                 <i class="bi bi-telephone"></i>
               </div>
@@ -49,15 +50,32 @@
             </div>
 
             <!-- Office Address -->
-            <div class="flex items-start gap-4">
+            <div v-if="contact?.formattedAddress || contact?.officeAddress" class="flex items-start gap-4">
               <div class="text-[22px] text-[#0f0e0e] dark:text-white leading-[1.2] shrink-0 mt-[2px]">
                 <i class="bi bi-geo-alt"></i>
               </div>
               <div class="flex flex-col">
                 <span class="font-[var(--ff-manrope)] text-[13px] font-medium text-[#6b7280] dark:text-[#9ca3af] mb-1">Office address</span>
-                <span class="font-[var(--ff-syne)] text-[16px] font-bold text-[#0f0e0e] dark:text-white leading-[1.4] block" v-html="contact.formattedAddress"></span>
+                <span
+                  v-if="contact.formattedAddress"
+                  class="font-[var(--ff-syne)] text-[16px] font-bold text-[#0f0e0e] dark:text-white leading-[1.4] block"
+                  v-html="contact.formattedAddress"
+                ></span>
+                <span
+                  v-else
+                  class="font-[var(--ff-syne)] text-[16px] font-bold text-[#0f0e0e] dark:text-white leading-[1.4] block"
+                >{{ contact.officeAddress }}</span>
               </div>
             </div>
+          </div>
+
+          <div
+            v-else
+            class="border border-dashed border-[#d1d5db] dark:border-white/15 bg-[#f9fafb] dark:bg-white/4 rounded-[18px] p-6 text-[#6b7280] dark:text-[#9ca3af]"
+          >
+            <i class="bi bi-person-lines-fill text-2xl text-[#e76f2b] block mb-2"></i>
+            <p class="font-[var(--ff-syne)] font-bold text-[#0f0e0e] dark:text-white mb-1 text-[15px]">No Contact Info Configured</p>
+            <p class="font-[var(--ff-manrope)] text-[13px] mb-0">Direct email, phone, and address details have not been added yet.</p>
           </div>
         </div>
 
@@ -144,11 +162,14 @@
               <span v-if="submitSuccess" class="text-[#16a34a] font-medium text-base">
                 ✓ Message sent successfully!
               </span>
+              <span v-if="submitError" class="text-[#dc2626] dark:text-[#f87171] font-medium text-sm">
+                {{ submitError }}
+              </span>
             </div>
           </form>
 
           <!-- Follow Me Social Links Bar -->
-          <div class="border-t border-[#f1f2f4] dark:border-white/6 flex items-center justify-end gap-4 mt-12 pt-4">
+          <div v-if="contact?.socialLinks?.length" class="border-t border-[#f1f2f4] dark:border-white/6 flex items-center justify-end gap-4 mt-12 pt-4">
             <span class="h-[1px] bg-[#e5e7eb] dark:bg-white/8 flex-1 hidden sm:block"></span>
             <span class="font-[var(--ff-syne)] text-[15px] font-bold text-[#0f0e0e] dark:text-white whitespace-nowrap">Follow me</span>
             <div class="flex items-center gap-4">
@@ -173,18 +194,22 @@
 </template>
 
 <script setup lang="ts">
-import { ref } from 'vue'
-import { contactInfoData } from '~/model'
+import { ref, computed } from 'vue'
 import type { ContactInfo } from '~/model'
 
-withDefaults(
+const props = withDefaults(
   defineProps<{
-    contact?: ContactInfo
+    contact?: ContactInfo | null
   }>(),
   {
-    contact: () => contactInfoData
+    contact: null
   }
 )
+
+const hasContactDetails = computed(() => {
+  const c = props.contact
+  return Boolean(c && (c.email || c.phoneNumbers || c.formattedAddress || c.officeAddress))
+})
 
 const { sendContactMessage } = usePortfolioApi()
 
@@ -198,15 +223,14 @@ const formData = ref({
 
 const isSubmitting = ref(false)
 const submitSuccess = ref(false)
+const submitError = ref('')
 
 const handleSubmit = async () => {
   isSubmitting.value = true
+  submitSuccess.value = false
+  submitError.value = ''
   try {
     await sendContactMessage(formData.value)
-  } catch (err) {
-    console.warn('Backend unavailable, local form simulated:', err)
-  } finally {
-    isSubmitting.value = false
     submitSuccess.value = true
     formData.value = {
       name: '',
@@ -218,6 +242,11 @@ const handleSubmit = async () => {
     setTimeout(() => {
       submitSuccess.value = false
     }, 4000)
+  } catch (err) {
+    console.error('Failed to send contact message:', err)
+    submitError.value = 'Unable to send message right now. Please try again later.'
+  } finally {
+    isSubmitting.value = false
   }
 }
 </script>

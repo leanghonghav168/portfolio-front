@@ -48,8 +48,27 @@
       </div>
     </div>
 
-    <!-- Projects Grid -->
-    <div class="grid grid-cols-1 xl:grid-cols-2 gap-6">
+    <!-- Projects Grid / Empty State -->
+    <div
+      v-if="filteredProjects.length === 0"
+      class="bg-white dark:bg-[#121217] border border-dashed border-[#d1d5db] dark:border-[#2a2a36] p-12 rounded-2xl text-center text-[#6b7280] dark:text-[#9ca3af]"
+    >
+      <i class="bi bi-folder2-open text-4xl text-[#e76f2b] block mb-3"></i>
+      <h3 class="font-[var(--ff-syne)] font-bold text-xl text-[#111827] dark:text-white mb-1">No Projects Found</h3>
+      <p class="text-[0.85rem] mb-5">
+        {{ searchQuery || activeFilter !== 'ALL' ? 'No projects match the current search or filter.' : 'Start building your showcase by creating your first project.' }}
+      </p>
+      <button
+        type="button"
+        class="bg-gradient-to-br from-[#e76f2b] to-[#f39c12] text-white font-bold text-[0.875rem] px-5 py-2.5 rounded-[10px] inline-flex items-center gap-2 border-0 cursor-pointer hover:opacity-95"
+        @click="openCreateModal"
+      >
+        <i class="bi bi-plus-circle"></i>
+        <span>Add First Project</span>
+      </button>
+    </div>
+
+    <div v-else class="grid grid-cols-1 xl:grid-cols-2 gap-6">
       <div
         v-for="project in filteredProjects"
         :key="project.id"
@@ -57,12 +76,14 @@
         <div class="bg-white dark:bg-[#121217] border border-[#e5e7eb] dark:border-[#22222a] transition-all duration-200 hover:border-[#e76f2b] hover:-translate-y-0.5 p-6 rounded-2xl h-full flex flex-col justify-between">
           <div>
             <!-- Thumbnail & Badge -->
-            <div class="h-[200px] bg-[#0c0c0e] relative rounded-xl overflow-hidden mb-4">
+            <div class="h-[200px] bg-[#0c0c0e] relative rounded-xl overflow-hidden mb-4 flex items-center justify-center">
               <img
+                v-if="project.img"
                 :src="project.img"
                 :alt="project.title"
                 class="w-full h-full object-cover"
               />
+              <i v-else class="bi bi-image text-3xl text-white/30"></i>
               <span class="bg-black/75 text-white text-[0.75rem] font-bold px-2 py-[3px] rounded-md backdrop-blur-xs absolute top-2.5 left-2.5">
                 #{{ project.id }}
               </span>
@@ -388,18 +409,18 @@ const openCreateModal = () => {
     subtitle: '',
     client: '',
     timeline: '',
-    role: 'Lead UI/UX & Frontend Architect',
+    role: '',
     impact: '',
-    categoryTags: ['APP', 'DEVELOPMENT'],
-    techStack: ['Nuxt 3', 'Vue 3', 'Tailwind CSS'],
-    img: '/images/projects/basinik-finance.jpg',
+    categoryTags: [],
+    techStack: [],
+    img: '',
     description: '',
     deliverables: [],
     demoUrl: '',
     repoUrl: '',
   }
-  categoryTagsInput.value = 'APP, DEVELOPMENT'
-  techStackInput.value = 'Nuxt 3, Vue 3, Tailwind CSS'
+  categoryTagsInput.value = ''
+  techStackInput.value = ''
   deliverablesInput.value = ''
   isModalOpen.value = true
 }

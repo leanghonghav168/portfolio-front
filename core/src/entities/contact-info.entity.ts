@@ -12,16 +12,16 @@ export class ContactInfoEntity {
   @Column({ type: 'varchar', length: 255, default: 'Connect' })
   title: string;
 
-  @Column({ type: 'varchar', length: 255 })
+  @Column({ type: 'varchar', length: 255, default: '' })
   email: string;
 
-  @Column({ type: 'varchar', length: 255 })
+  @Column({ type: 'varchar', length: 255, default: '' })
   phoneNumbers: string;
 
-  @Column({ type: 'varchar', length: 500 })
+  @Column({ type: 'varchar', length: 500, default: '' })
   officeAddress: string;
 
-  @Column({ type: 'varchar', length: 500 })
+  @Column({ type: 'varchar', length: 500, default: '' })
   formattedAddress: string;
 
   @Column({ type: 'jsonb', default: () => "'[]'" })

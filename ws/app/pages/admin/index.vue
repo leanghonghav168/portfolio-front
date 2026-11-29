@@ -11,7 +11,7 @@
             </span>
           </div>
           <h1 class="font-[var(--ff-syne)] font-extrabold text-[clamp(1.8rem,3.2vw,2.5rem)] mb-2">
-            Welcome back, <span class="text-[#ff6b00]">{{ profileData.firstName }}</span> 👋
+            Welcome back, <span class="text-[#ff6b00]">{{ profileData?.firstName || 'Admin' }}</span> 👋
           </h1>
           <p class="text-[0.95rem] max-w-[620px] text-[#6b7280] dark:text-[#9ca3af] mb-0">
             Manage your projects, live availability, technical skills, and incoming client inquiries from one central dashboard.
@@ -99,7 +99,7 @@
           <span class="w-11 h-11 rounded-xl flex items-center justify-center text-xl bg-black dark:bg-white text-white dark:text-black transition-colors duration-200">
             <i class="bi bi-briefcase-fill"></i>
           </span>
-          <span class="text-[0.75rem] text-black dark:text-white bg-[#f3f4f6] dark:bg-[#1e1e26] border border-[#e5e7eb] dark:border-[#2b2b38] px-2.5 py-[3px] rounded-full font-bold">15+ Yrs</span>
+          <span class="text-[0.75rem] text-black dark:text-white bg-[#f3f4f6] dark:bg-[#1e1e26] border border-[#e5e7eb] dark:border-[#2b2b38] px-2.5 py-[3px] rounded-full font-bold">Timeline</span>
         </div>
         <div>
           <h2 class="font-[var(--ff-syne)] font-extrabold text-[2.2rem] text-black dark:text-white mb-1">
@@ -161,7 +161,15 @@
           </div>
 
           <!-- Project List Rows -->
-          <div class="flex flex-col gap-3">
+          <div v-if="!(portfolioData?.projects || []).length" class="text-center py-10 text-[#6b7280] dark:text-[#9ca3af]">
+            <i class="bi bi-folder2-open text-3xl block mb-2"></i>
+            <p class="mb-2">No projects published yet.</p>
+            <NuxtLink to="/admin/projects" class="text-[#e76f2b] font-bold text-sm no-underline hover:underline">
+              Add your first project
+            </NuxtLink>
+          </div>
+
+          <div v-else class="flex flex-col gap-3">
             <div
               v-for="project in (portfolioData?.projects || []).slice(0, 4)"
               :key="project.id"
@@ -169,10 +177,17 @@
             >
               <div class="flex items-center gap-3 min-w-0">
                 <img
+                  v-if="project.img"
                   :src="project.img"
                   :alt="project.title"
                   class="w-[52px] h-[52px] object-cover rounded-lg shrink-0"
                 />
+                <div
+                  v-else
+                  class="w-[52px] h-[52px] rounded-lg shrink-0 bg-[#e5e7eb] dark:bg-[#23232c] flex items-center justify-center text-[#9ca3af]"
+                >
+                  <i class="bi bi-image"></i>
+                </div>
                 <div class="min-w-0">
                   <h4 class="font-[var(--ff-syne)] font-bold text-[0.95rem] mb-1 truncate">{{ project.title }}</h4>
                   <div class="flex flex-wrap gap-1 items-center">
@@ -262,15 +277,35 @@
     <!-- Quick Profile & Availability Bar -->
     <div class="bg-white dark:bg-[#121217] border border-[#e5e7eb] dark:border-[#22222a] p-6 rounded-2xl mb-6">
       <div class="grid grid-cols-1 md:grid-cols-12 items-center justify-between gap-4">
-        <div class="col-span-1 md:col-span-7 flex items-center gap-3">
+        <div v-if="profileData" class="col-span-1 md:col-span-7 flex items-center gap-3">
           <img
+            v-if="profileData.portraitImg"
             :src="profileData.portraitImg"
             alt="Profile Portrait"
             class="rounded-full w-[50px] h-[50px] object-cover border-2 border-[#e76f2b] shrink-0"
           />
+          <div
+            v-else
+            class="rounded-full w-[50px] h-[50px] border-2 border-[#e76f2b] bg-[#f3f4f6] dark:bg-[#1e1e26] flex items-center justify-center text-[#9ca3af] shrink-0"
+          >
+            <i class="bi bi-person-fill text-xl"></i>
+          </div>
           <div>
             <h4 class="mb-1 font-bold text-base">{{ profileData.firstName }} {{ profileData.lastName }}</h4>
-            <p class="text-[#6b7280] dark:text-[#9ca3af] text-[0.85rem] mb-0">{{ profileData.role }} • {{ profileData.clientsCount }} Worldwide Clients</p>
+            <p class="text-[#6b7280] dark:text-[#9ca3af] text-[0.85rem] mb-0">
+              {{ profileData.role || 'Role not set' }}<span v-if="profileData.clientsCount"> • {{ profileData.clientsCount }} Worldwide Clients</span>
+            </p>
+          </div>
+        </div>
+        <div v-else class="col-span-1 md:col-span-7 flex items-center gap-3">
+          <div class="rounded-full w-[50px] h-[50px] border border-dashed border-[#d1d5db] dark:border-[#374151] flex items-center justify-center text-[#9ca3af] shrink-0">
+            <i class="bi bi-person text-xl"></i>
+          </div>
+          <div>
+            <h4 class="mb-1 font-bold text-base">Profile Not Configured</h4>
+            <p class="text-[#6b7280] dark:text-[#9ca3af] text-[0.85rem] mb-0">
+              Add your name, role, and portrait in <NuxtLink to="/admin/profile" class="text-[#e76f2b] font-semibold no-underline hover:underline">Profile &amp; About</NuxtLink>.
+            </p>
           </div>
         </div>
 
@@ -375,7 +410,6 @@
 <script setup lang="ts">
 import { ref, computed, onMounted } from 'vue'
 import { usePortfolioApi, type ContactMessageItem } from '~/composables/usePortfolioApi'
-import { heroProfileData } from '~/model'
 
 definePageMeta({
   layout: 'admin'
@@ -389,11 +423,11 @@ const messagesList = ref<ContactMessageItem[]>([])
 const selectedMessage = ref<ContactMessageItem | null>(null)
 
 const profileData = computed(() => {
-  return portfolioData.value?.profile || heroProfileData
+  return portfolioData.value?.profile || null
 })
 
 const isAvailable = computed(() => {
-  return portfolioData.value?.about?.isAvailableForWork ?? true
+  return portfolioData.value?.about?.isAvailableForWork ?? false
 })
 
 const unreadCount = computed(() => {
@@ -409,14 +443,12 @@ onMounted(() => {
 })
 
 const toggleAvailability = async () => {
-  if (portfolioData.value?.about) {
-    const newState = !portfolioData.value.about.isAvailableForWork
-    portfolioData.value.about.isAvailableForWork = newState
-    try {
-      await updateAbout({ isAvailableForWork: newState })
-    } catch (err) {
-      console.warn('Backend unavailable, availability state stored in session:', err)
-    }
+  const newState = !isAvailable.value
+  try {
+    await updateAbout({ isAvailableForWork: newState })
+    await refresh()
+  } catch (err) {
+    console.warn('Unable to update availability:', err)
   }
 }
 

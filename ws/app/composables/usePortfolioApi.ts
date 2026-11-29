@@ -1,14 +1,3 @@
-import {
-  heroProfileData,
-  aboutMeData,
-  skillsData,
-  projectsData,
-  servicesData,
-  workExperiencesData,
-  educationsData,
-  contactInfoData,
-  seoContentsData,
-} from '~/model'
 import type {
   HeroProfile,
   AboutMe,
@@ -24,15 +13,26 @@ import type {
 } from '~/model'
 
 export interface PortfolioBundle {
-  profile: HeroProfile
-  about: AboutMe
+  profile: HeroProfile | null
+  about: AboutMe | null
   skills: Skill[]
   projects: Project[]
   services: Service[]
   workExperiences: WorkExperience[]
   educations: Education[]
-  contact: ContactInfo
+  contact: ContactInfo | null
 }
+
+const createEmptyPortfolioBundle = (): PortfolioBundle => ({
+  profile: null,
+  about: null,
+  skills: [],
+  projects: [],
+  services: [],
+  workExperiences: [],
+  educations: [],
+  contact: null,
+})
 
 export interface ContactMessageItem {
   id: number
@@ -90,8 +90,7 @@ export function usePortfolioApi() {
 
   /**
    * Fetches the complete portfolio bundle from the NestJS PostgreSQL backend.
-   * If the backend is unreachable (e.g. offline during local preview),
-   * it falls back seamlessly to the static dataset.
+   * When offline or unconfigured, returns an empty bundle so the UI renders empty states cleanly.
    */
   const fetchPortfolioBundle = () => {
     return useAsyncData<PortfolioBundle>('portfolio-bundle', async () => {
@@ -100,32 +99,23 @@ export function usePortfolioApi() {
           timeout: 4000,
         })
 
-        if (res && res.profile) {
+        if (res && typeof res === 'object') {
           return {
-            profile: res.profile,
-            about: res.about || aboutMeData,
-            skills: Array.isArray(res.skills) && res.skills.length > 0 ? res.skills : skillsData,
-            projects: Array.isArray(res.projects) && res.projects.length > 0 ? res.projects : projectsData,
-            services: Array.isArray(res.services) && res.services.length > 0 ? res.services : servicesData,
-            workExperiences: Array.isArray(res.workExperiences) && res.workExperiences.length > 0 ? res.workExperiences : workExperiencesData,
-            educations: Array.isArray(res.educations) && res.educations.length > 0 ? res.educations : educationsData,
-            contact: res.contact || contactInfoData,
+            profile: res.profile || null,
+            about: res.about || null,
+            skills: Array.isArray(res.skills) ? res.skills : [],
+            projects: Array.isArray(res.projects) ? res.projects : [],
+            services: Array.isArray(res.services) ? res.services : [],
+            workExperiences: Array.isArray(res.workExperiences) ? res.workExperiences : [],
+            educations: Array.isArray(res.educations) ? res.educations : [],
+            contact: res.contact || null,
           }
         }
       } catch (err) {
-        console.warn('Backend API unreachable, using static portfolio models:', err)
+        console.warn('Backend API unreachable, returning empty portfolio state:', err)
       }
 
-      return {
-        profile: heroProfileData,
-        about: aboutMeData,
-        skills: skillsData,
-        projects: projectsData,
-        services: servicesData,
-        workExperiences: workExperiencesData,
-        educations: educationsData,
-        contact: contactInfoData,
-      }
+      return createEmptyPortfolioBundle()
     })
   }
 
@@ -147,55 +137,24 @@ export function usePortfolioApi() {
       const res = await $fetch<ContactMessageItem[]>(`${apiBase}/portfolio/messages`, { timeout: 3500 })
       return Array.isArray(res) ? res : []
     } catch (err) {
-      console.warn('Backend offline, returning mock inquiries:', err)
-      return [
-        {
-          id: 1,
-          name: 'Sarah Jenkins',
-          email: 'sarah.jenkins@fintechpartners.com',
-          phone: '+1 415 890 2311',
-          subject: 'UI/UX Design Partnership for Q1 2027',
-          message:
-            'Hello Leang, we loved your Basinik Finance case study! We have an enterprise banking dashboard re-architecture starting in January and would love to discuss a contract role with you.',
-          createdAt: new Date(Date.now() - 1000 * 60 * 60 * 2).toISOString(),
-          isRead: false,
-        },
-        {
-          id: 2,
-          name: 'Marcus Weber',
-          email: 'm.weber@nexum-digital.de',
-          phone: '+49 176 5543 219',
-          subject: 'Speaking invitation: Design Systems Summit Berlin',
-          message:
-            'Hi Leang, following your work on multi-brand tokens and Nuxt 3 component libraries, we would love to have you as a guest speaker on our panel in Berlin next month.',
-          createdAt: new Date(Date.now() - 1000 * 60 * 60 * 24).toISOString(),
-          isRead: true,
-        },
-      ]
+      console.warn('Failed to fetch inquiries:', err)
+      return []
     }
   }
 
   const markMessageAsRead = async (id: number, isRead = true) => {
-    try {
-      return await $fetch(`${apiBase}/portfolio/messages/${id}/read`, {
-        method: 'PATCH',
-        body: { isRead },
-      })
-    } catch (err) {
-      console.warn('Backend offline, simulated mark as read for #', id)
-      return { id, isRead }
-    }
+    return $fetch(`${apiBase}/portfolio/messages/${id}/read`, {
+      method: 'PATCH',
+      headers: getAuthHeaders(),
+      body: { isRead },
+    })
   }
 
   const deleteMessage = async (id: number) => {
-    try {
-      return await $fetch(`${apiBase}/portfolio/messages/${id}`, {
-        method: 'DELETE',
-      })
-    } catch (err) {
-      console.warn('Backend offline, simulated delete for #', id)
-      return { success: true }
-    }
+    return $fetch(`${apiBase}/portfolio/messages/${id}`, {
+      method: 'DELETE',
+      headers: getAuthHeaders(),
+    })
   }
 
   // ========================
@@ -204,12 +163,31 @@ export function usePortfolioApi() {
   const updateHero = async (data: Partial<HeroProfile>) => {
     return $fetch(`${apiBase}/portfolio/hero`, {
       method: 'PUT',
+      headers: getAuthHeaders(),
       body: data,
     })
   }
 
   const updateAbout = async (data: Partial<AboutMe>) => {
     return $fetch(`${apiBase}/portfolio/about`, {
+      method: 'PUT',
+      headers: getAuthHeaders(),
+      body: data,
+    })
+  }
+
+  const fetchContactInfo = async (): Promise<ContactInfo | null> => {
+    try {
+      const res = await $fetch<ContactInfo | null>(`${apiBase}/portfolio/contact`, { timeout: 3500 })
+      return res && typeof res === 'object' ? res : null
+    } catch (err) {
+      console.warn('Failed to fetch contact info:', err)
+      return null
+    }
+  }
+
+  const updateContact = async (data: Partial<ContactInfo>): Promise<ContactInfo> => {
+    return $fetch<ContactInfo>(`${apiBase}/portfolio/contact`, {
       method: 'PUT',
       headers: getAuthHeaders(),
       body: data,
@@ -328,7 +306,7 @@ export function usePortfolioApi() {
   // SEO CONTENT CRUD
   // ========================
   /**
-   * Fetch all SEO records from backend API or return static fallback
+   * Fetch all SEO records from backend API (returns empty array when unavailable)
    */
   const fetchSeoList = async (options?: { activeOnly?: boolean; search?: string }): Promise<SeoContent[]> => {
     try {
@@ -340,16 +318,8 @@ export function usePortfolioApi() {
       const res = await $fetch<SeoContent[]>(`${apiBase}/seo${qs}`, { timeout: 3500 })
       return Array.isArray(res) ? res : []
     } catch (err) {
-      console.warn('Backend offline, returning static SEO entries:', err)
-      let list = [...seoContentsData]
-      if (options?.activeOnly) {
-        list = list.filter((s) => s.isActive)
-      }
-      if (options?.search) {
-        const term = options.search.toLowerCase()
-        list = list.filter((s) => s.page.toLowerCase().includes(term) || s.title.toLowerCase().includes(term))
-      }
-      return list
+      console.warn('Failed to fetch SEO entries:', err)
+      return []
     }
   }
 
@@ -361,16 +331,9 @@ export function usePortfolioApi() {
       const res = await $fetch<Record<string, SeoContent>>(`${apiBase}/seo/bundle`, { timeout: 3500 })
       if (res && typeof res === 'object') return res
     } catch (err) {
-      console.warn('Backend offline, building fallback SEO bundle:', err)
+      console.warn('Failed to fetch SEO bundle:', err)
     }
-
-    const bundle: Record<string, SeoContent> = {}
-    for (const item of seoContentsData) {
-      if (item.isActive) {
-        bundle[item.page] = item
-      }
-    }
-    return bundle
+    return {}
   }
 
   /**
@@ -383,18 +346,8 @@ export function usePortfolioApi() {
       })
       if (res && res.page) return res
     } catch (err) {
-      console.warn(`Backend offline or page "${page}" not found, falling back to static dataset:`, err)
+      console.warn(`SEO page "${page}" not found or backend offline:`, err)
     }
-
-    const normalized = page.trim().toLowerCase()
-    const exact = seoContentsData.find((s) => s.page.toLowerCase() === normalized)
-    if (exact) return exact
-
-    if (fallback) {
-      const fallbackItem = seoContentsData.find((s) => s.page === 'home' || s.page === 'default')
-      return fallbackItem || null
-    }
-
     return null
   }
 
@@ -406,9 +359,9 @@ export function usePortfolioApi() {
       const res = await $fetch<SeoContent>(`${apiBase}/seo/${id}`, { timeout: 3500 })
       if (res && res.id) return res
     } catch (err) {
-      console.warn(`Backend offline or SEO #${id} not found:`, err)
+      console.warn(`SEO #${id} not found or backend offline:`, err)
     }
-    return seoContentsData.find((s) => s.id === id) || null
+    return null
   }
 
   /**
@@ -457,6 +410,8 @@ export function usePortfolioApi() {
     deleteMessage,
     updateHero,
     updateAbout,
+    fetchContactInfo,
+    updateContact,
     uploadBase64Image,
     saveProject,
     deleteProject,

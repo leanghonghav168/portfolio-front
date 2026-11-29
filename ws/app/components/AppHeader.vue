@@ -103,13 +103,13 @@
           </button> -->
 
           <!-- Let's Talk CTA -->
-          <a
+          <!-- <a
             href="#contact"
             class="hidden min-[1200px]:flex items-center font-[var(--ff-syne)] text-[16px] font-bold leading-[162%] capitalize transition-all duration-400 cursor-pointer hover:text-[#ff6b00] min-[1400px]:py-[38px] min-[1400px]:px-10 min-[1400px]:border-l min-[1400px]:border-black/10 dark:min-[1400px]:border-white/10"
           >
             <span>Let's Talk&nbsp;</span>
             <span><i class="bi bi-arrow-up-right"></i></span>
-          </a>
+          </a> -->
 
           <!-- Mobile Toggle Hamburger -->
           <div

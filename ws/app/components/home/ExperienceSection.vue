@@ -72,6 +72,16 @@
         <!-- Work Experience Tab Content -->
         <template v-if="activeTab === 'work'">
           <div
+            v-if="workExperiences.length === 0"
+            class="border border-dashed border-[#d1d5db] dark:border-white/15 bg-[#f9fafb] dark:bg-[#141417] rounded-[24px] py-12 px-6 text-center"
+          >
+            <i class="bi bi-briefcase text-4xl text-[#e76f2b] block mb-3"></i>
+            <h3 class="font-[var(--ff-syne)] text-[20px] font-bold text-[#0f0e0e] dark:text-white mb-1">No Work Experience Added Yet</h3>
+            <p class="font-[var(--ff-manrope)] text-[14px] text-[#6b7280] dark:text-[#9ca3af] mb-0">
+              Career roles added in the Admin CMS will appear here.
+            </p>
+          </div>
+          <div
             v-for="item in workExperiences"
             :key="item.id"
             class="group bg-white dark:bg-[#141417] border border-[#e7e8eb] dark:border-white/8 rounded-[24px] px-5 py-6 md:px-9 md:py-8 transition-all duration-350 ease-[cubic-bezier(0.16,1,0.3,1)] relative hover:-translate-y-1 hover:border-[#0f0e0e] dark:hover:border-[#feb83c] hover:shadow-[0_16px_36px_-10px_rgba(0,0,0,0.08)] dark:hover:shadow-[0_16px_36px_-10px_rgba(0,0,0,0.5)]"
@@ -151,6 +161,16 @@
         <!-- Education & Credentials Tab Content -->
         <template v-else>
           <div
+            v-if="educations.length === 0"
+            class="border border-dashed border-[#d1d5db] dark:border-white/15 bg-[#f9fafb] dark:bg-[#141417] rounded-[24px] py-12 px-6 text-center"
+          >
+            <i class="bi bi-mortarboard text-4xl text-[#e76f2b] block mb-3"></i>
+            <h3 class="font-[var(--ff-syne)] text-[20px] font-bold text-[#0f0e0e] dark:text-white mb-1">No Education Records Added Yet</h3>
+            <p class="font-[var(--ff-manrope)] text-[14px] text-[#6b7280] dark:text-[#9ca3af] mb-0">
+              Degrees and certifications added in the Admin CMS will appear here.
+            </p>
+          </div>
+          <div
             v-for="edu in educations"
             :key="edu.id"
             class="group bg-white dark:bg-[#141417] border border-[#e7e8eb] dark:border-white/8 rounded-[24px] px-5 py-6 md:px-9 md:py-8 transition-all duration-350 ease-[cubic-bezier(0.16,1,0.3,1)] relative hover:-translate-y-1 hover:border-[#0f0e0e] dark:hover:border-[#feb83c] hover:shadow-[0_16px_36px_-10px_rgba(0,0,0,0.08)] dark:hover:shadow-[0_16px_36px_-10px_rgba(0,0,0,0.5)]"
@@ -213,7 +233,6 @@
 
 <script setup lang="ts">
 import { ref } from 'vue'
-import { workExperiencesData, educationsData } from '~/model'
 import type { WorkExperience, Education } from '~/model'
 
 withDefaults(
@@ -222,8 +241,8 @@ withDefaults(
     educations?: Education[]
   }>(),
   {
-    workExperiences: () => workExperiencesData,
-    educations: () => educationsData
+    workExperiences: () => [],
+    educations: () => []
   }
 )
 

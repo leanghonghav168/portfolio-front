@@ -54,6 +54,22 @@
     <!-- Work Experience List -->
     <div v-show="activeTab === 'work'" class="flex flex-col gap-4">
       <div
+        v-if="!(portfolioData?.workExperiences || []).length"
+        class="bg-white dark:bg-[#121217] border border-dashed border-[#d1d5db] dark:border-[#2a2a36] p-12 rounded-2xl text-center text-[#6b7280] dark:text-[#9ca3af]"
+      >
+        <i class="bi bi-briefcase text-4xl text-[#e76f2b] block mb-3"></i>
+        <h3 class="font-[var(--ff-syne)] font-bold text-xl text-[#111827] dark:text-white mb-1">No Work Experience Added Yet</h3>
+        <p class="text-[0.85rem] mb-5">Document your career roles, achievements, and skills.</p>
+        <button
+          type="button"
+          class="bg-gradient-to-br from-[#e76f2b] to-[#f39c12] text-white font-bold text-[0.875rem] px-5 py-2.5 rounded-[10px] inline-flex items-center gap-2 border-0 cursor-pointer hover:opacity-95"
+          @click="openAddModal"
+        >
+          <i class="bi bi-plus-circle"></i>
+          <span>Add First Work Role</span>
+        </button>
+      </div>
+      <div
         v-for="work in portfolioData?.workExperiences || []"
         :key="work.id"
         class="bg-white dark:bg-[#121217] border border-[#e5e7eb] dark:border-[#22222a] transition-all duration-200 hover:border-[#e76f2b] hover:-translate-y-0.5 p-6 rounded-2xl"
@@ -108,6 +124,22 @@
 
     <!-- Education List -->
     <div v-show="activeTab === 'education'" class="flex flex-col gap-4">
+      <div
+        v-if="!(portfolioData?.educations || []).length"
+        class="bg-white dark:bg-[#121217] border border-dashed border-[#d1d5db] dark:border-[#2a2a36] p-12 rounded-2xl text-center text-[#6b7280] dark:text-[#9ca3af]"
+      >
+        <i class="bi bi-mortarboard text-4xl text-[#e76f2b] block mb-3"></i>
+        <h3 class="font-[var(--ff-syne)] font-bold text-xl text-[#111827] dark:text-white mb-1">No Education Records Added Yet</h3>
+        <p class="text-[0.85rem] mb-5">Add your degrees, academic programs, and certifications.</p>
+        <button
+          type="button"
+          class="bg-gradient-to-br from-[#e76f2b] to-[#f39c12] text-white font-bold text-[0.875rem] px-5 py-2.5 rounded-[10px] inline-flex items-center gap-2 border-0 cursor-pointer hover:opacity-95"
+          @click="openAddModal"
+        >
+          <i class="bi bi-plus-circle"></i>
+          <span>Add First Education</span>
+        </button>
+      </div>
       <div
         v-for="edu in portfolioData?.educations || []"
         :key="edu.id"
@@ -396,10 +428,10 @@ const openAddModal = () => {
     editingWork.value = {
       role: '',
       company: '',
-      location: 'Berlin, Germany',
-      period: '2024 - PRESENT',
+      location: '',
+      period: '',
       type: 'Full-time',
-      isCurrent: true,
+      isCurrent: false,
       description: '',
       highlights: [],
       skills: [],
@@ -411,8 +443,8 @@ const openAddModal = () => {
     editingEdu.value = {
       degree: '',
       institution: '',
-      location: 'Berlin, Germany',
-      period: '2024',
+      location: '',
+      period: '',
       description: '',
       skills: [],
     }

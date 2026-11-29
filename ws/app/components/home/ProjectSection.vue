@@ -21,16 +21,28 @@
         </h2>
       </div>
 
+      <!-- Empty State -->
+      <div
+        v-if="allProjects.length === 0"
+        class="border border-dashed border-[#d1d5db] dark:border-white/15 bg-[#f9fafb] dark:bg-white/4 rounded-[24px] py-14 px-6 text-center"
+      >
+        <i class="bi bi-folder2-open text-4xl text-[#e76f2b] block mb-3"></i>
+        <h3 class="font-[var(--ff-syne)] text-[22px] font-bold text-[#0f0e0e] dark:text-white mb-2">No Projects Published Yet</h3>
+        <p class="font-[var(--ff-manrope)] text-[15px] text-[#6b7280] dark:text-[#9ca3af] max-w-[440px] mx-auto mb-0">
+          Showcase projects and case studies added in the Admin CMS will appear here.
+        </p>
+      </div>
+
       <!-- Project Cards Grid -->
-      <div class="grid grid-cols-1 min-[992px]:grid-cols-2 gap-6 justify-center">
+      <div v-else class="grid grid-cols-1 min-[992px]:grid-cols-2 gap-6 justify-center">
         <div
           v-for="project in visibleProjects"
           :key="project.id"
         >
-          <div class="transition-transform duration-350 hover:-translate-y-1 bg-gray-100 p-4 rounded-lg">
+          <div class="transition-transform duration-350 hover:-translate-y-1 bg-gray-100 dark:bg-[#141417] p-4 rounded-lg">
             <!-- Card Thumbnail Container (clickable to open details) -->
             <div
-              class="group w-full aspect-[16/9.8] rounded-lg bg-[#1a1a1e] shadow-[0_10px_30px_-10px_rgba(0,0,0,0.08)]  cursor-pointer overflow-hidden mb-4 relative"
+              class="group w-full aspect-[16/9.8] rounded-lg bg-[#1a1a1e] shadow-[0_10px_30px_-10px_rgba(0,0,0,0.08)] cursor-pointer overflow-hidden mb-4 relative flex items-center justify-center"
               role="button"
               tabindex="0"
               :aria-label="`View details for ${project.title}`"
@@ -39,11 +51,13 @@
               @keydown.space.prevent="openProjectDetail(project)"
             >
               <img
+                v-if="project.img"
                 :src="project.img"
                 :alt="project.title"
                 class="w-full h-full object-cover block transition-transform duration-450 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.04]"
                 loading="lazy"
               />
+              <i v-else class="bi bi-image text-4xl text-white/30"></i>
 
               <!-- Hover Quick View Overlay Badge -->
               <div class="absolute inset-0 bg-[#0f0e0e]/45 backdrop-blur-[2px] opacity-0 group-hover:opacity-100 transition-opacity duration-300 z-3 flex items-center justify-center">
@@ -96,7 +110,7 @@
       </div>
 
       <!-- Bottom View All Button -->
-      <div class="text-center mt-12 pt-2">
+      <div v-if="allProjects.length > 2" class="text-center mt-12 pt-2">
         <button
           type="button"
           class="group font-[var(--ff-syne)] text-[15px] font-bold bg-[#0f0e0e] dark:bg-white text-white dark:text-[#0f0e0e] border-0 rounded-[12px] px-7 py-3.5 md:px-12 md:py-4 max-w-[900px] w-full cursor-pointer transition-all duration-350 shadow-[0_4px_15px_rgba(0,0,0,0.08)] hover:bg-[#27272a] dark:hover:bg-[#f3f4f6] dark:hover:text-black hover:-translate-y-[2px] hover:shadow-[0_10px_25px_rgba(0,0,0,0.2)] dark:hover:shadow-[0_10px_25px_rgba(255,255,255,0.15)] inline-flex items-center justify-center gap-2"
@@ -143,7 +157,10 @@
             <!-- Modal Content Body -->
             <div class="p-6 md:p-12">
               <!-- High-res Image Showcase -->
-              <div class="w-full aspect-video rounded-[18px] bg-[#1a1a1e] border border-black/8 dark:border-white/10 overflow-hidden mb-6">
+              <div
+                v-if="selectedProject.img"
+                class="w-full aspect-video rounded-[18px] bg-[#1a1a1e] border border-black/8 dark:border-white/10 overflow-hidden mb-6"
+              >
                 <img
                   :src="selectedProject.img"
                   :alt="selectedProject.title"
@@ -271,7 +288,6 @@
 
 <script setup lang="ts">
 import { ref, computed, onMounted, onUnmounted } from 'vue'
-import { projectsData } from '~/model'
 import type { Project } from '~/model'
 
 const props = withDefaults(
@@ -279,7 +295,7 @@ const props = withDefaults(
     projects?: Project[]
   }>(),
   {
-    projects: () => projectsData
+    projects: () => []
   }
 )
 

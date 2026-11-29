@@ -23,6 +23,10 @@
       <i class="bi bi-check-circle-fill text-xl"></i>
       <span>Profile and About Me details updated successfully!</span>
     </div>
+    <div v-if="saveError" class="bg-red-50 dark:bg-red-950/40 border border-red-200 dark:border-red-800 text-red-700 dark:text-red-300 flex items-center gap-2 rounded-xl px-4 py-3 mb-6">
+      <i class="bi bi-exclamation-triangle-fill text-xl"></i>
+      <span>{{ saveError }}</span>
+    </div>
 
     <div class="grid grid-cols-1 xl:grid-cols-12 gap-6">
       <!-- Left Column: Forms in Tabs -->
@@ -306,10 +310,17 @@
           <div class="bg-[#f9fafb] dark:bg-[#17171d] border border-[#e5e7eb] dark:border-[#252530] p-6 rounded-2xl text-center">
             <div class="relative inline-block mb-4">
               <img
+                v-if="(activeTab === 'about' && formAbout.portraitImg) || formHero.portraitImg"
                 :src="activeTab === 'about' && formAbout.portraitImg ? formAbout.portraitImg : formHero.portraitImg"
                 alt="Preview Portrait"
                 class="w-[90px] h-[90px] object-cover border-[3px] border-[#e76f2b] rounded-full"
               />
+              <div
+                v-else
+                class="w-[90px] h-[90px] border-[3px] border-dashed border-[#d1d5db] dark:border-[#374151] rounded-full flex items-center justify-center text-[#9ca3af] bg-white dark:bg-[#121217]"
+              >
+                <i class="bi bi-person text-3xl"></i>
+              </div>
               <span
                 v-if="formAbout.isAvailableForWork"
                 class="absolute bottom-1 right-1 w-3.5 h-3.5 rounded-full bg-[#10b981] border-2 border-white shadow-[0_0_6px_#10b981]"
@@ -317,14 +328,16 @@
               ></span>
             </div>
 
-            <h2 class="font-[var(--ff-syne)] font-extrabold text-[1.25rem] mb-1">{{ formHero.firstName }} {{ formHero.lastName }}</h2>
-            <p class="text-[#6b7280] dark:text-[#9ca3af] text-[0.85rem] mb-4">{{ formHero.role }}</p>
+            <h2 class="font-[var(--ff-syne)] font-extrabold text-[1.25rem] mb-1">
+              {{ `${formHero.firstName} ${formHero.lastName}`.trim() || 'Your Name' }}
+            </h2>
+            <p class="text-[#6b7280] dark:text-[#9ca3af] text-[0.85rem] mb-4">{{ formHero.role || 'Your role / title' }}</p>
 
             <div class="text-[0.75rem] font-bold bg-[#d1fae5] dark:bg-[#064e3b]/30 text-[#065f46] dark:text-[#34d399] py-1 px-3 rounded-full inline-block mb-4">
               {{ formAbout.availableBadgeText || 'Available for Work' }}
             </div>
 
-            <div class="flex justify-center gap-2 pt-3 border-t border-[#e5e7eb] dark:border-[#252530]">
+            <div v-if="formHero.socialLinks?.length" class="flex justify-center gap-2 pt-3 border-t border-[#e5e7eb] dark:border-[#252530]">
               <a
                 v-for="s in formHero.socialLinks"
                 :key="s.name"
@@ -346,7 +359,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
 import { usePortfolioApi } from '~/composables/usePortfolioApi'
-import { heroProfileData, aboutMeData } from '~/model'
 
 definePageMeta({
   layout: 'admin'
@@ -358,28 +370,29 @@ const { data: portfolioData, refresh } = await fetchPortfolioBundle()
 const activeTab = ref<'hero' | 'about' | 'socials'>('hero')
 const isSaving = ref(false)
 const saveSuccess = ref(false)
+const saveError = ref('')
 
 const formHero = ref({
-  firstName: portfolioData.value?.profile?.firstName || heroProfileData.firstName,
-  lastName: portfolioData.value?.profile?.lastName || heroProfileData.lastName,
-  greeting: portfolioData.value?.profile?.greeting || heroProfileData.greeting,
-  role: portfolioData.value?.profile?.role || heroProfileData.role,
-  clientsCount: portfolioData.value?.profile?.clientsCount || heroProfileData.clientsCount,
-  portraitImg: portfolioData.value?.profile?.portraitImg || heroProfileData.portraitImg,
-  talkCtaUrl: portfolioData.value?.profile?.talkCtaUrl || heroProfileData.talkCtaUrl,
-  projectCtaUrl: portfolioData.value?.profile?.projectCtaUrl || heroProfileData.projectCtaUrl,
-  socialLinks: JSON.parse(JSON.stringify(portfolioData.value?.profile?.socialLinks || heroProfileData.socialLinks)),
+  firstName: portfolioData.value?.profile?.firstName || '',
+  lastName: portfolioData.value?.profile?.lastName || '',
+  greeting: portfolioData.value?.profile?.greeting || '',
+  role: portfolioData.value?.profile?.role || '',
+  clientsCount: portfolioData.value?.profile?.clientsCount || '',
+  portraitImg: portfolioData.value?.profile?.portraitImg || '',
+  talkCtaUrl: portfolioData.value?.profile?.talkCtaUrl || '#contact',
+  projectCtaUrl: portfolioData.value?.profile?.projectCtaUrl || '#portfolio',
+  socialLinks: JSON.parse(JSON.stringify(portfolioData.value?.profile?.socialLinks || [])),
 })
 
 const formAbout = ref({
-  categoryTag: portfolioData.value?.about?.categoryTag || aboutMeData.categoryTag,
-  headline: portfolioData.value?.about?.headline || aboutMeData.headline,
-  bioText: portfolioData.value?.about?.bioText || aboutMeData.bioText,
-  portraitImg: portfolioData.value?.about?.portraitImg || aboutMeData.portraitImg,
-  isAvailableForWork: portfolioData.value?.about?.isAvailableForWork ?? aboutMeData.isAvailableForWork,
-  availableBadgeText: portfolioData.value?.about?.availableBadgeText || aboutMeData.availableBadgeText,
-  leftSpecialties: portfolioData.value?.about?.leftSpecialties || aboutMeData.leftSpecialties,
-  rightSpecialties: portfolioData.value?.about?.rightSpecialties || aboutMeData.rightSpecialties,
+  categoryTag: portfolioData.value?.about?.categoryTag || 'About Me',
+  headline: portfolioData.value?.about?.headline || '',
+  bioText: portfolioData.value?.about?.bioText || '',
+  portraitImg: portfolioData.value?.about?.portraitImg || '',
+  isAvailableForWork: portfolioData.value?.about?.isAvailableForWork ?? false,
+  availableBadgeText: portfolioData.value?.about?.availableBadgeText || 'Available for Work',
+  leftSpecialties: portfolioData.value?.about?.leftSpecialties || [],
+  rightSpecialties: portfolioData.value?.about?.rightSpecialties || [],
 })
 
 const leftSpecialtiesInput = ref((formAbout.value.leftSpecialties || []).join('\n'))
@@ -387,7 +400,7 @@ const rightSpecialtiesInput = ref((formAbout.value.rightSpecialties || []).join(
 
 const addSocialLink = () => {
   formHero.value.socialLinks.push({
-    name: 'New Platform',
+    name: '',
     url: 'https://',
     icon: 'bi bi-link-45deg',
     ariaLabel: 'Social Link'
@@ -401,6 +414,7 @@ const removeSocialLink = (idx: number) => {
 const saveAllProfileData = async () => {
   isSaving.value = true
   saveSuccess.value = false
+  saveError.value = ''
 
   try {
     formAbout.value.leftSpecialties = leftSpecialtiesInput.value.split('\n').map(s => s.trim()).filter(Boolean)
@@ -416,12 +430,9 @@ const saveAllProfileData = async () => {
     setTimeout(() => {
       saveSuccess.value = false
     }, 4000)
-  } catch (err) {
-    console.warn('Backend unavailable, local preview updated:', err)
-    saveSuccess.value = true
-    setTimeout(() => {
-      saveSuccess.value = false
-    }, 4000)
+  } catch (err: any) {
+    console.error('Failed to save profile data:', err)
+    saveError.value = err?.data?.message || err?.message || 'Unable to save profile details to backend.'
   } finally {
     isSaving.value = false
   }

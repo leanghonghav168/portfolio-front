@@ -8,16 +8,16 @@ export class AboutMeEntity {
   @Column({ type: 'varchar', length: 100, default: 'About Me' })
   categoryTag: string;
 
-  @Column({ type: 'varchar', length: 300 })
+  @Column({ type: 'varchar', length: 300, default: '' })
   headline: string;
 
   @Column({ type: 'jsonb', default: () => "'[]'" })
   highlightWords: string[];
 
-  @Column({ type: 'text' })
+  @Column({ type: 'text', default: '' })
   bioText: string;
 
-  @Column({ type: 'varchar', length: 500 })
+  @Column({ type: 'varchar', length: 500, default: '' })
   portraitImg: string;
 
   @Column({ type: 'boolean', default: true })

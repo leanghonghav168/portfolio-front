@@ -5,16 +5,16 @@ export class WorkExperienceEntity {
   @PrimaryGeneratedColumn()
   id: number;
 
-  @Column({ type: 'varchar', length: 100 })
+  @Column({ type: 'varchar', length: 100, default: '' })
   period: string;
 
-  @Column({ type: 'varchar', length: 255 })
+  @Column({ type: 'varchar', length: 255, default: '' })
   company: string;
 
-  @Column({ type: 'varchar', length: 150 })
+  @Column({ type: 'varchar', length: 150, default: '' })
   location: string;
 
-  @Column({ type: 'varchar', length: 150 })
+  @Column({ type: 'varchar', length: 150, default: '' })
   role: string;
 
   @Column({ type: 'varchar', length: 100, default: 'Full-time' })
@@ -23,7 +23,7 @@ export class WorkExperienceEntity {
   @Column({ type: 'boolean', default: false })
   isCurrent: boolean;
 
-  @Column({ type: 'text' })
+  @Column({ type: 'text', default: '' })
   description: string;
 
   @Column({ type: 'jsonb', default: () => "'[]'" })
