@@ -7,26 +7,32 @@
         : 'relative z-9'
     ]"
   >
-    <div class="mx-auto w-full px-3 max-w-5xl">
-      <div class="flex flex-wrap items-center justify-between transition-all duration-700 w-full relative">
+    <div class="mx-auto w-full px-3 sm:max-w-[540px] md:max-w-[720px] lg:max-w-[960px] xl:max-w-[1140px] min-[1400px]:max-w-[1320px]">
+      <div class="flex items-center justify-between h-[72px] min-[992px]:h-[88px] transition-all duration-700 w-full relative">
         <!-- Logo -->
-        <div class="h-full flex items-end">
-          <NuxtLink to="/" class="inline-flex items-center" aria-label="Leang Honghav Home">
+        <div class="flex items-center shrink-0">
+          <NuxtLink to="/" class="inline-flex items-center" aria-label="Leang Honghav Home" @click="activeSection = 'home'">
             <img
               src="/images/logo.png"
               alt="Leang Honghav"
-              class=" h-full w-auto max-w-[170px] md:max-w-[220px] object-cover transition-all duration-200 hover:scale-[1.02]"
+              class="h-8 sm:h-9 min-[992px]:h-10 w-auto max-w-[160px] sm:max-w-[200px] object-contain transition-all duration-200 hover:scale-[1.02]"
             />
           </NuxtLink>
         </div>
 
         <!-- Desktop Navigation -->
         <div class="hidden min-[992px]:block">
-          <ul class="flex items-end max-[1600px]:gap-x-[13px] max-[1399px]:gap-x-[14px]">
-            <li v-for="(item, idx) in navItems" :key="idx" class="relative transition-all duration-400 group">
+          <ul class="flex items-center flex-nowrap gap-x-1 lg:gap-x-3 xl:gap-x-5 mb-0">
+            <li v-for="(item, idx) in navItems" :key="idx" class="relative shrink-0 transition-all duration-400 group">
               <NuxtLink
                 :to="item.href"
-                class="block font-[var(--ff-syne)] text-[16px] font-bold leading-[162%] capitalize px-[29px] py-[40px] max-[1600px]:p-4 max-[1399px]:text-[14px] max-[1399px]:px-[10px] max-[1399px]:py-4 max-[1199px]:px-1 hover:text-[#ff6b00] transition-colors duration-300"
+                :class="[
+                  'block whitespace-nowrap font-[var(--ff-syne)] text-[14px] lg:text-[15px] xl:text-[16px] font-bold leading-[1.4] capitalize px-2.5 lg:px-3 xl:px-4 py-2 border-b-2 transition-all duration-300 outline-none focus-visible:border-[#ff6b00] focus-visible:text-[#ff6b00]',
+                  isNavActive(item.href)
+                    ? 'border-[#ff6b00] text-[#ff6b00]'
+                    : 'border-transparent hover:text-[#ff6b00] hover:border-[#ff6b00]/40'
+                ]"
+                @click="onNavClick(item.href)"
               >
                 {{ item.label }}
               </NuxtLink>
@@ -70,8 +76,13 @@
             >
               <NuxtLink
                 :to="item.href"
-                class="block px-[10px] pt-2 pb-[6px] font-[var(--ff-syne)] text-[14px] font-bold capitalize hover:text-[#ff6b00]"
-                @click="mobileNavOpen = false"
+                :class="[
+                  'inline-block whitespace-nowrap px-[10px] pt-2 pb-[6px] font-[var(--ff-syne)] text-[14px] font-bold capitalize border-b-2 transition-colors duration-200',
+                  isNavActive(item.href)
+                    ? 'border-[#ff6b00] text-[#ff6b00]'
+                    : 'border-transparent hover:text-[#ff6b00]'
+                ]"
+                @click="onNavClick(item.href); mobileNavOpen = false"
               >
                 {{ item.label }}
               </NuxtLink>
@@ -90,8 +101,8 @@
           </ul>
         </div>
 
-        <!-- Right Side Menu Components -->
-        <div class="flex items-end gap-4 pr-3 min-[1400px]:pr-0">
+        <!-- Right Side Menu Components (Mobile Toggle) -->
+        <div class="flex items-center gap-4 min-[992px]:hidden">
           <!-- Dark / Light Mode Toggle Button -->
           <!-- <button
             type="button"
@@ -155,10 +166,63 @@ import { navItems } from '~/model'
 
 defineEmits(['open-sidebar'])
 
+const route = useRoute()
 const colorMode = useColorMode()
 
 const isScrolled = ref(false)
 const mobileNavOpen = ref(false)
+const activeSection = ref('home')
+
+const getSectionKey = (href: string): string => {
+  if (href === '/' || href === '') return 'home'
+  const hashIndex = href.indexOf('#')
+  if (hashIndex !== -1) {
+    return href.slice(hashIndex + 1)
+  }
+  return href
+}
+
+const isNavActive = (href: string): boolean => {
+  if (route.path !== '/') {
+    return route.path === href
+  }
+  return activeSection.value === getSectionKey(href)
+}
+
+const onNavClick = (href: string) => {
+  activeSection.value = getSectionKey(href)
+}
+
+const updateActiveSection = () => {
+  if (typeof window === 'undefined' || route.path !== '/') return
+
+  if (window.scrollY < 120) {
+    activeSection.value = 'home'
+    return
+  }
+
+  // If near bottom of page, focus the last section (contact)
+  if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 40) {
+    activeSection.value = 'contact'
+    return
+  }
+
+  const sectionIds = navItems
+    .map((item) => getSectionKey(item.href))
+    .filter((id) => id !== 'home')
+
+  let current = 'home'
+  for (const id of sectionIds) {
+    const el = document.getElementById(id)
+    if (el) {
+      const rect = el.getBoundingClientRect()
+      if (rect.top <= 160) {
+        current = id
+      }
+    }
+  }
+  activeSection.value = current
+}
 
 const isDark = computed({
   get() {
@@ -172,6 +236,7 @@ const isDark = computed({
 const handleScroll = () => {
   if (typeof window !== 'undefined') {
     isScrolled.value = window.scrollY > 105
+    updateActiveSection()
   }
 }
 
@@ -195,9 +260,21 @@ watch(
   { immediate: true }
 )
 
+watch(
+  () => route.hash,
+  (hash) => {
+    if (hash) {
+      activeSection.value = hash.replace('#', '')
+    } else if (route.path === '/') {
+      activeSection.value = 'home'
+    }
+  },
+  { immediate: true }
+)
+
 onMounted(() => {
   if (typeof window !== 'undefined') {
-    window.addEventListener('scroll', handleScroll)
+    window.addEventListener('scroll', handleScroll, { passive: true })
     handleScroll()
     syncClasses(colorMode.value === 'dark')
   }

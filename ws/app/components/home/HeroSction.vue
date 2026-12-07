@@ -1,5 +1,5 @@
 <template>
-  <section class="min-h-[520px] max-[991px]:pb-10 relative overflow-hidden dark:bg-[#0f0f12] dark:text-white">
+  <section class="min-h-[520px] pt-4 pb-16 sm:pb-20 min-[992px]:pt-8 min-[992px]:pb-24 relative overflow-hidden dark:bg-[#0f0f12] dark:text-white">
     <div class="mx-auto w-full px-3 sm:max-w-[540px] md:max-w-[720px] lg:max-w-[960px] xl:max-w-[1140px] min-[1400px]:max-w-[1320px] relative">
       <!-- Empty State -->
       <div
@@ -25,25 +25,25 @@
       </div>
 
       <!-- Populated Hero Grid -->
-      <div v-else class="grid grid-cols-1 min-[992px]:grid-cols-12 items-center min-h-[480px]">
+      <div v-else class="grid grid-cols-1 min-[992px]:grid-cols-12 gap-10 lg:gap-12 items-center min-h-[480px]">
         <!-- Left Content Column -->
-        <div class="col-span-1 min-[992px]:col-span-6 py-12 z-2">
+        <div class="col-span-1 min-[992px]:col-span-6 pt-8 pb-4 min-[992px]:py-12 z-2 min-w-0">
           <!-- Greeting line with dash and peace sign -->
-          <div class="font-[var(--ff-manrope)] text-[18px] font-semibold text-[#0f0e0e] dark:text-white flex items-center mb-4">
+          <div class="font-[var(--ff-manrope)] text-[16px] sm:text-[18px] font-semibold text-[#0f0e0e] dark:text-white flex items-center mb-4">
             <span class="inline-block w-[28px] h-[2px] bg-[#0f0e0e] dark:bg-white mr-2"></span>
             <span>{{ profile?.greeting || "Hello, I'm" }}</span>
             <span class="ml-2 text-xl">✌️</span>
           </div>
 
           <!-- Big Name with Accent Circle Behind First Letter -->
-          <div v-if="profile?.firstName || profile?.lastName" class="inline-block relative mb-4">
+          <div v-if="profile?.firstName || profile?.lastName" class="inline-block relative mb-4 max-w-full">
             <!-- Amber Circle Accent Behind First Letter -->
             <span
-              class="absolute top-[4px] -left-[8px] w-[65px] h-[65px] min-[992px]:w-[82px] min-[992px]:h-[82px] rounded-full bg-[#feb83c] z-1"
+              class="absolute top-[2px] -left-[8px] w-[58px] h-[58px] sm:w-[68px] sm:h-[68px] min-[992px]:w-[78px] min-[992px]:h-[78px] rounded-full bg-[#feb83c] z-1"
               aria-hidden="true"
             ></span>
 
-            <h1 class="relative z-2 font-[var(--ff-syne)] text-[3.5rem] min-[992px]:text-[clamp(3.2rem,5.5vw,5.2rem)] font-extrabold leading-[0.95] tracking-[-1.5px] text-[#0f0e0e] dark:text-white mb-0">
+            <h1 class="relative z-2 font-[var(--ff-syne)] text-[2.75rem] sm:text-[3.5rem] min-[992px]:text-[clamp(2.8rem,4.5vw,4.75rem)] font-extrabold leading-[0.98] tracking-[-1.5px] text-[#0f0e0e] dark:text-white mb-0 break-words">
               {{ profile?.firstName }}<br />{{ profile?.lastName }}
             </h1>
           </div>
@@ -98,28 +98,37 @@
         </div>
 
         <!-- Right Visual / Portrait Column -->
-        <div class="col-span-1 min-[992px]:col-span-6 relative text-center flex justify-center items-center py-6 z-1">
-          <div class="max-w-[480px] w-full relative">
-            <img
-              v-if="profile?.portraitImg"
-              :src="profile.portraitImg"
-              :alt="`${profile?.firstName || ''} ${profile?.lastName || ''} Portrait`.trim()"
-              class="max-w-full w-full h-auto rounded-[20px] block"
-              width="512"
-              height="512"
-            />
+        <div class="col-span-1 min-[992px]:col-span-6 relative text-center flex justify-center min-[992px]:justify-end items-center py-4 sm:py-6 z-1">
+          <div class="max-w-[360px] sm:max-w-[420px] lg:max-w-[450px] w-full relative">
+            <!-- Subtle Rotated Accent Backdrop -->
             <div
-              v-else
-              class="w-full aspect-square rounded-[20px] border border-dashed border-[#d1d5db] dark:border-white/15 bg-[#f9fafb] dark:bg-white/4 flex flex-col items-center justify-center text-[#9ca3af]"
-            >
-              <i class="bi bi-image text-5xl mb-2"></i>
-              <span class="text-sm font-medium">No portrait image uploaded</span>
+              class="absolute -inset-2.5 sm:-inset-3.5 rounded-[32px] bg-gradient-to-tr from-[#feb83c]/30 via-[#feb83c]/10 to-transparent dark:from-[#feb83c]/20 dark:via-white/5 -z-10 rotate-2 pointer-events-none"
+              aria-hidden="true"
+            ></div>
+
+            <!-- Styled Portrait Frame -->
+            <div class="w-full aspect-[4/4.3] rounded-[28px] overflow-hidden border border-black/10 dark:border-white/10 bg-gradient-to-b from-[#f6f6f7] to-[#e9eaee] dark:from-[#1b1b21] dark:to-[#121216] shadow-[0_24px_60px_-15px_rgba(15,14,14,0.16)] dark:shadow-[0_24px_60px_-15px_rgba(0,0,0,0.65)]">
+              <img
+                v-if="profile?.portraitImg"
+                :src="profile.portraitImg"
+                :alt="`${profile?.firstName || ''} ${profile?.lastName || ''} Portrait`.trim()"
+                class="w-full h-full object-cover object-top block transition-transform duration-500 hover:scale-[1.03]"
+                width="512"
+                height="550"
+              />
+              <div
+                v-else
+                class="w-full h-full flex flex-col items-center justify-center text-[#9ca3af]"
+              >
+                <i class="bi bi-image text-5xl mb-2"></i>
+                <span class="text-sm font-medium">No portrait image uploaded</span>
+              </div>
             </div>
 
             <!-- Interactive Rotating Contact Badge (Bottom Right) -->
             <a
               href="#contact"
-              class="group absolute bottom-[5px] right-[5px] min-[992px]:bottom-[12px] min-[992px]:right-[18px] z-5 no-underline"
+              class="group absolute -bottom-4 -right-2 sm:bottom-3 sm:right-3 z-10 no-underline"
               title="Contact Me"
             >
               <div class="w-[86px] h-[86px] rounded-full bg-[#0f0e0e] dark:bg-[#18181b] dark:border dark:border-white/15 flex items-center justify-center shadow-[0_8px_24px_rgba(0,0,0,0.2)] transition-transform duration-300 hover:scale-[1.08] relative">

@@ -1,5 +1,5 @@
 <template>
-  <section id="skills" class="bg-white dark:bg-[#0e0e10] transition-colors duration-300 relative py-12 overflow-hidden" aria-label="Core Skills & Technologies">
+  <section id="skills" class="bg-white dark:bg-[#0e0e10] transition-colors duration-300 relative py-14 lg:py-20 overflow-hidden" aria-label="Core Skills & Technologies">
     <div class="mx-auto w-full px-3 sm:max-w-[540px] md:max-w-[720px] lg:max-w-[960px] xl:max-w-[1140px] min-[1400px]:max-w-[1320px] relative">
       <h2 class="sr-only">Core Skills & Technologies</h2>
       <div
